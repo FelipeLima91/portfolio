@@ -98,26 +98,8 @@
     </div>
   </header>
 
-  <main class="content">
-    <section id="resumo" class="section section-resumo">
-      <app-resumo></app-resumo>
-    </section>
-
-    <section id="curriculo" class="section section-curriculo">
-      <app-curriculo></app-curriculo>
-    </section>
-
-    <section id="projetos" class="section section-projetos">
-      <app-projetos></app-projetos>
-    </section>
-
-    <section id="artigos" class="section section-artigos">
-      <app-artigos></app-artigos>
-    </section>
-
-    <section id="contato" class="section section-contato">
-      <app-contato></app-contato>
-    </section>
+  <main class="content" id="conteudo">
+    <router-outlet></router-outlet>
   </main>
 
   <footer class="site-footer">

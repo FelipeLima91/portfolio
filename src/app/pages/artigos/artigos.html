@@ -15,53 +15,23 @@
     </span>
   </div>
 
-  <!--
-    <details>/<summary> é um "abre e fecha" nativo do HTML: acessível por teclado
-    e leitor de tela sem nenhuma linha de JavaScript.
-  -->
+  <!-- Cada artigo publicado é um card que leva para a página do artigo (/artigos/:id). -->
   @for (article of articles; track article.id) {
-    <article class="featured-article" [id]="'artigo-' + article.id">
-      <details>
-        <summary>
-          <span class="topic-index" aria-hidden="true">{{ article.index }}</span>
-          <span class="featured-head">
-            <span class="topic-tag">{{ article.topic }} · {{ article.readingTime }}</span>
-            <span class="featured-title">{{ article.title }}</span>
-            <span class="topic-summary">{{ article.summary }}</span>
-          </span>
-          <span class="featured-toggle">
-            <span class="toggle-open">Ler artigo</span>
-            <span class="toggle-close">Fechar</span>
-            <i class="pi pi-chevron-down" aria-hidden="true"></i>
-          </span>
-        </summary>
-
-        <div class="featured-body">
-          <app-article-body [article]="article" (zoom)="openImage($event)"></app-article-body>
-        </div>
-      </details>
+    <article class="featured-article">
+      <a class="article-link" [routerLink]="['/artigos', article.id]">
+        <span class="topic-index" aria-hidden="true">{{ article.index }}</span>
+        <span class="featured-head">
+          <span class="topic-tag">{{ article.topic }} · {{ article.readingTime }}</span>
+          <h3 class="featured-title">{{ article.title }}</h3>
+          <span class="topic-summary">{{ article.summary }}</span>
+        </span>
+        <span class="featured-cta" aria-hidden="true">
+          Ler artigo
+          <i class="pi pi-arrow-right"></i>
+        </span>
+      </a>
     </article>
   }
-
-  <!-- Imagem do artigo em tela cheia, em alta resolução -->
-  <dialog #lightbox class="lightbox" aria-label="Imagem ampliada" (click)="onLightboxClick($event)" (close)="zoomed.set(null)">
-    @if (zoomed(); as image) {
-      <div class="lightbox-content">
-        <img [src]="image.fullSrc" [alt]="image.alt" />
-        <div class="lightbox-bar">
-          <p>{{ image.caption }}</p>
-          <a [href]="image.fullSrc" target="_blank" rel="noopener noreferrer">
-            Abrir em nova aba
-            <i class="pi pi-external-link" aria-hidden="true"></i>
-          </a>
-          <button type="button" class="lightbox-close" autofocus (click)="closeImage()">
-            Fechar
-            <kbd>Esc</kbd>
-          </button>
-        </div>
-      </div>
-    }
-  </dialog>
 
   <div class="topics-list">
     @for (item of upcomingTopics; track item.index) {

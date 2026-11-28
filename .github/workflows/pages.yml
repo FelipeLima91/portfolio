@@ -29,6 +29,12 @@ jobs:
       - name: Build Angular app
         run: npm run build -- --configuration production --base-href "/portfolio/"
 
+      # O GitHub Pages não conhece as rotas do Angular (ex: /artigos/playwright-do-zero).
+      # Ao abrir um link direto, ele procura o 404.html; entregando uma cópia do
+      # index.html, o Angular carrega e mostra a página certa.
+      - name: SPA fallback (404.html)
+        run: cp dist/portfolio/browser/index.html dist/portfolio/browser/404.html
+
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v3
         with:
