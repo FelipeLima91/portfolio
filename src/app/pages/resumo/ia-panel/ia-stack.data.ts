@@ -51,10 +51,11 @@ export const IA_WORDMARKS: IaWordmark[] = [
 export const IA_TIPS: AsciiLine[] = [
   [seg(' Como eu trabalho com IA:', 'default')],
   [],
-  [seg(' 1. ', 'muted'), seg('Conecto o agente ao contexto real via '), seg('MCP', 'keyword')],
-  [seg(' 2. ', 'muted'), seg('Automatizo o fluxo da '), seg('issue', 'keyword'), seg(' ao '), seg('PR', 'keyword')],
-  [seg(' 3. ', 'muted'), seg('Só entrego quando os '), seg('testes', 'ok'), seg(' passam')],
-  [seg(' 4. ', 'muted'), seg('Revisão humana sempre no final')],
+  [seg(' 1. ', 'muted'), seg('Começo pelo '), seg('system design', 'keyword'), seg(' e pela '), seg('spec', 'keyword')],
+  [seg(' 2. ', 'muted'), seg('Monto o '), seg('harness', 'keyword'), seg(': regras, hooks e permissões')],
+  [seg(' 3. ', 'muted'), seg('Conecto o agente ao contexto real via '), seg('MCP', 'keyword')],
+  [seg(' 4. ', 'muted'), seg('Só entrego quando os '), seg('testes', 'ok'), seg(' passam')],
+  [seg(' 5. ', 'muted'), seg('Revisão humana sempre no final')],
 ];
 
 export const IA_SECTIONS: AsciiSection[] = [
@@ -82,6 +83,53 @@ export const IA_SECTIONS: AsciiSection[] = [
         description:
           'IDE agent-first: orquestra agentes em paralelo no editor, no terminal e no navegador.',
         tags: ['multi-agente', 'ide', 'browser'],
+      },
+    ],
+  },
+  {
+    id: 'sdd-harness',
+    title: 'SDD + harness',
+    items: [
+      {
+        name: 'Spec-Driven Development',
+        badge: 'pratico',
+        description:
+          'A spec vem antes do código: requisitos, critérios de aceite e plano viram a fonte de verdade que guia o agente.',
+        tags: ['spec', 'plano', 'tarefas', 'criterios-de-aceite'],
+      },
+      {
+        name: 'Harness engineering',
+        badge: 'construo',
+        description:
+          'Monto o ambiente em volta do agente: regras do projeto, permissões, hooks e checagens para entregar rápido e com segurança.',
+        tags: ['claude-md', 'agents-md', 'guardrails', 'permissoes'],
+      },
+      {
+        name: 'Context engineering',
+        badge: 'aplico',
+        description:
+          'Dou ao agente o contexto certo (docs, specs e ferramentas) sem poluir a janela de contexto.',
+        tags: ['contexto', 'subagentes', 'mcp'],
+      },
+    ],
+  },
+  {
+    id: 'system-design',
+    title: 'system design front-end',
+    items: [
+      {
+        name: 'System Design front-end',
+        badge: 'crio',
+        description:
+          'Desenho a arquitetura antes do código: componentes, rotas, estado, dados, integrações e acessibilidade.',
+        tags: ['arquitetura', 'componentes', 'estado', 'a11y'],
+      },
+      {
+        name: 'Case: ASSP',
+        badge: 'ponta a ponta',
+        description:
+          'Fiz todo o System Design do front-end da plataforma da Associação dos Surdos de SP, em Angular e Firebase.',
+        tags: ['angular', 'firebase', 'inclusao'],
       },
     ],
   },
@@ -149,7 +197,7 @@ export const IA_SECTIONS: AsciiSection[] = [
 
 /** O fluxo completo em uma linha. */
 export const IA_PIPELINE: AsciiLine = [
-  seg('issue', 'keyword'),
+  seg('spec', 'keyword'),
   seg(' -> ', 'muted'),
   seg('agente', 'keyword'),
   seg(' + ', 'muted'),

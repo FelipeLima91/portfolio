@@ -15,7 +15,7 @@ describe('IaPanelComponent', () => {
 
   it('should list the AI tools in the ASCII art', () => {
     const text = (fixture.nativeElement as HTMLElement).textContent ?? '';
-    for (const tool of ['Claude Code', 'Devin', 'Antigravity', 'MCP']) {
+    for (const tool of ['Claude Code', 'Devin', 'Antigravity', 'MCP', 'Spec-Driven Development', 'Harness', 'System Design', 'ASSP']) {
       expect(text).toContain(tool);
     }
   });
