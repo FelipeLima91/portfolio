@@ -42,8 +42,8 @@ export class ProjetosComponent {
       category: 'Impacto Social · Coletivo & Voluntário',
       title: 'ASSP - Associação dos Surdos de SP',
       description:
-        'Contribuição coletiva e voluntária para a plataforma institucional da Associação dos Surdos de São Paulo, promovendo inclusão, cultura surda e direitos da comunidade.',
-      tags: ['Angular', 'Firebase', 'Administração'],
+        'Contribuição coletiva e voluntária para a plataforma institucional da Associação dos Surdos de São Paulo, promovendo inclusão, cultura surda e direitos da comunidade. Responsável por todo o System Design do front-end.',
+      tags: ['Angular', 'Firebase', 'System Design', 'Administração'],
       link: 'https://www.assp.org.br/',
     },
   ];

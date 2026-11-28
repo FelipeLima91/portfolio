@@ -7,11 +7,28 @@
         <span class="dot dot-maximize"></span>
       </div>
 
-      <div class="editor-tabs">
-        <div class="editor-tab active">
-          <span class="tab-lang" aria-hidden="true">TS</span>
-          <span>felipe-lima.ts</span>
-        </div>
+      <div class="editor-tabs" role="tablist" aria-label="Arquivos abertos">
+        @for (tab of tabs; track tab.id) {
+          <button
+            type="button"
+            role="tab"
+            class="editor-tab"
+            [id]="'tab-' + tab.id"
+            [class.active]="activeTab() === tab.id"
+            [attr.aria-selected]="activeTab() === tab.id"
+            [attr.aria-controls]="'panel-' + tab.id"
+            [attr.tabindex]="activeTab() === tab.id ? 0 : -1"
+            (click)="selectTab(tab.id)"
+            (keydown)="onTabKeydown($event)"
+          >
+            @if (tab.icon) {
+              <i class="tab-lang pi" [class]="tab.icon + ' tab-lang-' + tab.id" aria-hidden="true"></i>
+            } @else {
+              <span class="tab-lang" [class]="'tab-lang-' + tab.id" aria-hidden="true">{{ tab.lang }}</span>
+            }
+            <span>{{ tab.fileName }}</span>
+          </button>
+        }
       </div>
 
       <div class="editor-branch" aria-hidden="true">
@@ -20,7 +37,13 @@
       </div>
     </div>
 
-    <div class="editor-body">
+    <div
+      class="editor-body"
+      role="tabpanel"
+      id="panel-resumo"
+      aria-labelledby="tab-resumo"
+      [hidden]="activeTab() !== 'resumo'"
+    >
       <div class="line-gutter" aria-hidden="true">
         @for (line of lineNumbers; track line) {
           <span>{{ line }}</span>
@@ -51,8 +74,9 @@
         </h1>
 
         <p class="description-text">
-          que transforma requisitos de negócio em aplicações web acessíveis, seguras e observáveis,
-          com experiência em frameworks modernos de front-end e serviços AWS.
+          que transforma requisitos de negócio em System Design e aplicações web acessíveis, seguras
+          e observáveis com Angular, TypeScript e AWS, e usa SDD, agentes de IA, MCP e harness
+          engineering para entregar rápido e com segurança, sempre validado por testes.
         </p>
 
         <div class="hero-actions">
@@ -84,14 +108,29 @@
       </div>
     </div>
 
+    <div
+      class="editor-body editor-body-ia"
+      role="tabpanel"
+      id="panel-ia"
+      aria-labelledby="tab-ia"
+      [hidden]="activeTab() !== 'ia'"
+    >
+      <app-ia-panel></app-ia-panel>
+    </div>
+
     <div class="editor-statusbar" aria-hidden="true">
       <div class="status-left">
         <span class="status-item status-branch">
           <i class="pi pi-sitemap"></i>
           main*
         </span>
-        <span class="status-item">Angular &amp; TypeScript</span>
-        <span class="status-item status-hide-sm">AWS · Datadog · Splunk</span>
+        @if (activeTab() === 'resumo') {
+          <span class="status-item">Angular &amp; TypeScript</span>
+          <span class="status-item status-hide-sm">AWS · Datadog · Splunk</span>
+        } @else {
+          <span class="status-item">IA · SDD · MCP · Testes</span>
+          <span class="status-item status-hide-sm">Claude Code · Devin · Antigravity</span>
+        }
       </div>
       <div class="status-right">
         <span class="status-item status-hide-sm">UTF-8</span>
