@@ -110,11 +110,16 @@
 }
 
 /* Abas empilhadas: a inativa fica invisível, mas a de resumo continua definindo a altura. */
-.editor-panels { display: grid; }
+/* Altura mínima da janela: cresce com a tela, sem passar de 680px. */
+.editor-panels { display: grid; min-height: min(68vh, 680px); }
 .editor-panels > .editor-body { grid-area: 1 / 1; min-width: 0; }
 
 /* visibility: hidden também tira o painel da leitura de tela e da ordem do Tab. */
 .editor-body.is-inactive { visibility: hidden; }
+
+/* Com a janela maior, números de linha + conteúdo ficam centralizados na vertical. */
+#panel-resumo { align-items: center; }
+.code-block { display: flex; gap: inherit; flex: 1; min-width: 0; }
 
 .editor-body-ia {
   display: block;

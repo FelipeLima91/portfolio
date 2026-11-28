@@ -50,6 +50,7 @@
       aria-labelledby="tab-resumo"
       [class.is-inactive]="activeTab() !== 'resumo'"
     >
+      <div class="code-block">
       <div class="line-gutter" aria-hidden="true">
         @for (line of lineNumbers; track line) {
           <span>{{ line }}</span>
@@ -111,6 +112,7 @@
             <span>Entrar em contato</span>
           </a>
         </div>
+      </div>
       </div>
     </div>
 
