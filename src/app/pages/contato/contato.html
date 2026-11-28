@@ -1,29 +1,48 @@
-<div class="contato-container" pAnimateOnScroll once="true" enterClass="animate-enter fade-in-10 slide-in-from-b-20 animate-duration-1000">
-  <div class="contato-content">
-    <p class="contato-text">
-      Vamos conversar? Me encontre nas redes:
-    </p>
+<div class="contato-wrapper" appRevealOnScroll>
+  <div class="contato-card">
+    <div class="contato-intro">
+      <div class="section-header">
+        <span class="section-eyebrow">04 // Contato</span>
+        <h2 class="section-title">Vamos conversar?</h2>
+        <p class="section-subtitle">
+          Me encontre nas redes ou envie uma mensagem direta para trocar ideias sobre tecnologia,
+          projetos e oportunidades.
+        </p>
+      </div>
 
-    <div class="social-links">
-      <a href="https://github.com/FelipeLima91" target="_blank" rel="noopener noreferrer" class="social-item">
-        <i class="pi pi-github"></i>
-        <span>GitHub</span>
-      </a>
+      <div class="email-quick-box">
+        <span class="email-address">{{ email }}</span>
+        <button
+          type="button"
+          class="copy-btn"
+          [class.copied]="copied()"
+          (click)="copyEmail()"
+          aria-label="Copiar endereço de e-mail"
+        >
+          <i [class]="copied() ? 'pi pi-check' : 'pi pi-copy'" aria-hidden="true"></i>
+          <span>{{ copied() ? 'Copiado!' : 'Copiar e-mail' }}</span>
+        </button>
+      </div>
+    </div>
 
-      <a href="https://www.linkedin.com/in/felipe-lima-de-oliveira/" target="_blank" rel="noopener noreferrer" class="social-item">
-        <i class="pi pi-linkedin"></i>
-        <span>LinkedIn</span>
-      </a>
-
-      <a href="https://wa.me/5511985087383" target="_blank" rel="noopener noreferrer" class="social-item">
-        <i class="pi pi-whatsapp"></i>
-        <span>WhatsApp</span>
-      </a>
-
-      <a href="mailto:felipaao@gmail.com" class="social-item">
-        <i class="pi pi-envelope"></i>
-        <span>E-mail</span>
-      </a>
+    <div class="social-grid">
+      @for (item of socialLinks; track item.name) {
+        <a
+          [href]="item.url"
+          [target]="item.external ? '_blank' : null"
+          [rel]="item.external ? 'noopener noreferrer' : null"
+          class="social-card"
+        >
+          <div class="social-icon">
+            <i [class]="item.icon" aria-hidden="true"></i>
+          </div>
+          <div class="social-meta">
+            <span class="social-name">{{ item.name }}</span>
+            <span class="social-handle">{{ item.handle }}</span>
+          </div>
+          <i class="pi pi-arrow-up-right social-arrow" aria-hidden="true"></i>
+        </a>
+      }
     </div>
   </div>
 </div>

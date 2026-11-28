@@ -1,15 +1,16 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { CurriculoComponent } from './curriculo';
+import { installIntersectionObserverMock } from '../../testing/intersection-observer.mock';
 
 describe('CurriculoComponent', () => {
   let component: CurriculoComponent;
   let fixture: ComponentFixture<CurriculoComponent>;
 
   beforeEach(async () => {
+    installIntersectionObserverMock();
     await TestBed.configureTestingModule({
-      imports: [CurriculoComponent]
-    })
-    .compileComponents();
+      imports: [CurriculoComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(CurriculoComponent);
     component = fixture.componentInstance;

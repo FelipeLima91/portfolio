@@ -1,58 +1,159 @@
-.curriculo-container {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 4rem;
-  max-width: 1200px;
+.curriculo-wrapper {
   width: 100%;
-
-  @media (max-width: 900px) {
-    flex-direction: column;
-    gap: 2rem;
-    text-align: center;
-  }
 }
 
-.bio-content {
-  flex: 1;
-  
+.curriculo-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.85fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.bio-column {
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+}
+
+.bio-prose {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+
   p {
-    font-size: 1.1rem;
-    line-height: 1.6;
-    color: #444;
     margin: 0;
-    text-align: justify;
-    
-    @media (max-width: 900px) {
-      text-align: center;
-    }
+    font-size: 1.06rem;
+    line-height: 1.75;
+    color: var(--text-secondary);
+  }
+
+  strong {
+    color: var(--text-primary);
+    font-weight: 600;
   }
 }
 
-.cv-action {
-  flex-shrink: 0;
+.skills-matrix {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-subtle);
 }
 
-.btn-cv {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 1rem 2rem;
-  background-color: #333;
-  color: white;
-  text-decoration: none;
-  border-radius: 8px;
+.skill-row {
+  display: grid;
+  grid-template-columns: 175px 1fr;
+  gap: 0.75rem 1.25rem;
+  align-items: baseline;
+}
+
+.skill-category {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
   font-weight: 500;
-  transition: all 0.2s ease;
-  
-  svg {
-    width: 18px;
-    height: 18px;
+  color: var(--text-muted);
+}
+
+.skill-tags {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.skill-tag {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-primary);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  padding: 0.32rem 0.65rem;
+  border-radius: 6px;
+  box-shadow: var(--shadow-sm);
+}
+
+.summary-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 2rem;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.highlights-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.highlight-item {
+  padding-left: 1rem;
+  border-left: 2px solid var(--border-strong);
+  transition: border-color var(--transition-fast);
+
+  &:first-child {
+    border-left-color: var(--accent-copper);
+  }
+}
+
+.highlight-badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent-teal);
+  margin-bottom: 0.3rem;
+}
+
+.highlight-role {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 0.2rem;
+  line-height: 1.3;
+}
+
+.highlight-org {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--accent-copper);
+  margin: 0 0 0.35rem;
+}
+
+.highlight-detail {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.cv-btn {
+  width: 100%;
+}
+
+@media (max-width: 920px) {
+  .curriculo-grid {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .skill-row {
+    grid-template-columns: 1fr;
+    gap: 0.45rem;
   }
 
-  &:hover {
-    background-color: #000;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  .summary-card {
+    padding: 1.5rem;
   }
 }

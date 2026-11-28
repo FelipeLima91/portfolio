@@ -1,35 +1,102 @@
-<div
-  class="resumo-container"
-  pAnimateOnScroll
-  once="true"
-  enterClass="animate-enter fade-in-10 slide-in-from-b-20 animate-duration-1000"
->
-  <div class="content-wrapper">
-    <p class="intro-text">Olá, meu nome é</p>
-    <div class="bio-text">
-      <!-- Linha 1: Felipe -->
-      <div class="typing-line typing-line-1">
-        <span class="typing-ghost" aria-hidden="true">
-          <span class="highlight-name">Felipe,</span>
-        </span>
-        <span class="typing-wrapper typing-name">
-          <span class="highlight-name">Felipe,</span>
-        </span>
+<div class="resumo-wrapper">
+  <div class="editor-window" appRevealOnScroll>
+    <div class="editor-titlebar">
+      <div class="window-controls" aria-hidden="true">
+        <span class="dot dot-close"></span>
+        <span class="dot dot-minimize"></span>
+        <span class="dot dot-maximize"></span>
       </div>
 
-      <!-- Linha 2: desenvolvedor de software -->
-      <div class="typing-line typing-line-2">
-        <span class="typing-ghost" aria-hidden="true">
-          <span class="role-text">desenvolvedor de software</span>
-        </span>
-        <span class="typing-wrapper typing-role">
-          <span class="role-text">desenvolvedor de software</span>
-        </span>
+      <div class="editor-tabs">
+        <div class="editor-tab active">
+          <span class="tab-lang" aria-hidden="true">TS</span>
+          <span>felipe-lima.ts</span>
+        </div>
       </div>
 
-      <p class="description-text">
-        que transforma requisitos de negócio em aplicações web acessíveis, seguras e observáveis, com experiência em frameworks modernos de front-end e serviços AWS.
-      </p>
+      <div class="editor-branch" aria-hidden="true">
+        <i class="pi pi-code"></i>
+        <span>main</span>
+      </div>
+    </div>
+
+    <div class="editor-body">
+      <div class="line-gutter" aria-hidden="true">
+        @for (line of lineNumbers; track line) {
+          <span>{{ line }}</span>
+        }
+      </div>
+
+      <div class="content-wrapper">
+        <p class="intro-text">Olá, meu nome é</p>
+
+        <h1 class="bio-heading">
+          <span class="typing-line">
+            <span class="typing-ghost" aria-hidden="true">
+              <span class="highlight-name">Felipe,</span>
+            </span>
+            <span class="typing-wrapper typing-name">
+              <span class="highlight-name">Felipe,</span>
+            </span>
+          </span>
+
+          <span class="typing-line">
+            <span class="typing-ghost" aria-hidden="true">
+              <span class="role-text">desenvolvedor de software</span>
+            </span>
+            <span class="typing-wrapper typing-role">
+              <span class="role-text">desenvolvedor de software</span>
+            </span>
+          </span>
+        </h1>
+
+        <p class="description-text">
+          que transforma requisitos de negócio em aplicações web acessíveis, seguras e observáveis,
+          com experiência em frameworks modernos de front-end e serviços AWS.
+        </p>
+
+        <div class="hero-actions">
+          <a
+            href="#projetos"
+            class="hero-btn hero-btn-primary"
+            (click)="scrollTo('projetos', $event)"
+          >
+            <span>Explorar projetos</span>
+            <i class="pi pi-arrow-down-right" aria-hidden="true"></i>
+          </a>
+
+          <a
+            href="#curriculo"
+            class="hero-btn hero-btn-ghost"
+            (click)="scrollTo('curriculo', $event)"
+          >
+            <span>Currículo &amp; Stack</span>
+          </a>
+
+          <a
+            href="#contato"
+            class="hero-btn hero-btn-link"
+            (click)="scrollTo('contato', $event)"
+          >
+            <span>Entrar em contato</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="editor-statusbar" aria-hidden="true">
+      <div class="status-left">
+        <span class="status-item status-branch">
+          <i class="pi pi-sitemap"></i>
+          main*
+        </span>
+        <span class="status-item">Angular &amp; TypeScript</span>
+        <span class="status-item status-hide-sm">AWS · Datadog · Splunk</span>
+      </div>
+      <div class="status-right">
+        <span class="status-item status-hide-sm">UTF-8</span>
+        <span class="status-item">pt-BR</span>
+      </div>
     </div>
   </div>
 </div>

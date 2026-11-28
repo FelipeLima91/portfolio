@@ -1,15 +1,46 @@
-<div class="projects-container">
-  <h2>Projetos</h2>
-  <div class="cards-grid">
-    <div *ngFor="let project of projects" class="project-card-wrapper" (click)="openLink(project.link)" once="true" pAnimateOnScroll enterClass="animate-enter fade-in-10 slide-in-from-b-20 animate-duration-1000">
-      <p-card [header]="project.title" [style]="{ width: '300px' }" styleClass="project-card">
-          <ng-template pTemplate="header">
-              <img [alt]="project.title" [src]="project.image" />
-          </ng-template>
-          <p>
-              {{ project.description }}
-          </p>
-      </p-card>
-    </div>
+<div class="projects-wrapper" appRevealOnScroll>
+  <div class="section-header">
+    <span class="section-eyebrow">02 // Projetos</span>
+    <h2 class="section-title">Aplicações desenvolvidas</h2>
+    <p class="section-subtitle">
+      Projetos práticos focados em clareza de interface, organização de dados e experiência de uso.
+    </p>
+  </div>
+
+  <div class="projects-grid">
+    @for (project of projects; track project.title) {
+      <article class="project-card">
+        <a
+          [href]="project.link"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="project-link"
+          [attr.aria-label]="'Abrir projeto ' + project.title + ' em nova aba'"
+        >
+          <div class="project-media">
+            <img [src]="project.image" [alt]="'Prévia do projeto ' + project.title" loading="lazy" />
+          </div>
+
+          <div class="project-body">
+            <span class="project-category">{{ project.category }}</span>
+            <h3 class="project-title">{{ project.title }}</h3>
+            <p class="project-description">{{ project.description }}</p>
+
+            <div class="project-footer">
+              <ul class="project-tags" aria-label="Tecnologias utilizadas">
+                @for (tag of project.tags; track tag) {
+                  <li>{{ tag }}</li>
+                }
+              </ul>
+
+              <span class="project-cta">
+                Visitar
+                <i class="pi pi-arrow-up-right" aria-hidden="true"></i>
+              </span>
+            </div>
+          </div>
+        </a>
+      </article>
+    }
   </div>
 </div>

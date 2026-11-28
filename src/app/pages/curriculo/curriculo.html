@@ -1,37 +1,65 @@
-<div class="curriculo-container" once="true" pAnimateOnScroll enterClass="animate-enter fade-in-10 slide-in-from-b-20 animate-duration-1000">
-  <div class="bio-content">
-    <p>
-      Atualmente atuo como Analista de Engenharia de TI no Banco Itaú Unibanco, trabalhando no
-      desenvolvimento de soluções web e mobile para clientes PJ do bankline e aplicativo Itaú Empresas, com uso
-      de serviços AWS (S3, EC2, Lambda, CloudWatch) e práticas de observabilidade com Datadog e
-      Splunk. Sou pós-graduado em Gerenciamento de Projetos pelo Centro Universitário SENAC,
-      formação que complementa minha atuação técnica com visão de gestão, organização e entrega de
-      soluções de tecnologia.
-    </p>
+<div class="curriculo-wrapper" appRevealOnScroll>
+  <div class="section-header">
+    <span class="section-eyebrow">01 // Currículo &amp; Trajetória</span>
+    <h2 class="section-title">Engenharia com visão de produto e escala</h2>
   </div>
 
-  <div class="cv-action">
-    <a
-      href="https://drive.google.com/file/d/14Fa-n7ZBIm0qx8SOlXJD_ck4SLgrB6kz/view?usp=sharing"
-      target="_blank"
-      class="btn-cv"
-    >
-      Ver CV Completo
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="24"
-        height="24"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      >
-        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-        <polyline points="15 3 21 3 21 9"></polyline>
-        <line x1="10" y1="14" x2="21" y2="3"></line>
-      </svg>
-    </a>
+  <div class="curriculo-grid">
+    <div class="bio-column">
+      <div class="bio-prose">
+        <p>
+          Atualmente atuo como <strong>Analista de Engenharia de TI no Banco Itaú Unibanco</strong>,
+          participando do desenvolvimento de soluções web e mobile para clientes Pessoa Jurídica no
+          <strong>Bankline</strong> e no aplicativo <strong>Itaú Empresas</strong>.
+        </p>
+        <p>
+          No dia a dia, combino desenvolvimento front-end moderno com serviços em nuvem
+          <strong>AWS</strong> (S3, EC2, Lambda e CloudWatch) e práticas sólidas de observabilidade
+          com <strong>Datadog</strong> e <strong>Splunk</strong>. Sou pós-graduado em
+          <strong>Gerenciamento de Projetos pelo Centro Universitário SENAC</strong>, unindo base
+          técnica a planejamento, organização e entrega de valor.
+        </p>
+      </div>
+
+      <div class="skills-matrix" aria-label="Competências técnicas">
+        @for (group of skillGroups; track group.category) {
+          <div class="skill-row">
+            <span class="skill-category">{{ group.category }}</span>
+            <ul class="skill-tags">
+              @for (item of group.items; track item) {
+                <li class="skill-tag">{{ item }}</li>
+              }
+            </ul>
+          </div>
+        }
+      </div>
+    </div>
+
+    <aside class="summary-column">
+      <div class="summary-card">
+        <div class="highlights-list">
+          @for (item of highlights; track item.role) {
+            <div class="highlight-item">
+              <span class="highlight-badge">{{ item.badge }}</span>
+              <h3 class="highlight-role">{{ item.role }}</h3>
+              <p class="highlight-org">{{ item.organization }}</p>
+              <p class="highlight-detail">{{ item.detail }}</p>
+            </div>
+          }
+        </div>
+
+        <div class="cv-action">
+          <a
+            [href]="cvUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-primary cv-btn"
+          >
+            <span>Visualizar CV Completo</span>
+            <i class="pi pi-external-link" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+    </aside>
   </div>
 </div>

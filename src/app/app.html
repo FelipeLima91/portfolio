@@ -1,37 +1,80 @@
 <div class="layout-container">
-  <header class="top-nav" @fadeIn>
+  <header class="top-nav" [class.scrolled]="isScrolled()" @fadeIn>
+    <div
+      class="scroll-progress"
+      [style.width.%]="scrollProgress()"
+      aria-hidden="true"
+    ></div>
+
     <div class="nav-container">
-      <div class="logo">
-        <a href="#resumo" class="logo-link" (click)="scrollToTop($event)">
-          <h1>
-            <span class="full-name">Felipe Lima de Oliveira</span>
-            <span class="short-name">Felipe</span>
-          </h1>
-        </a>
+      <a
+        href="#resumo"
+        class="logo-link"
+        (click)="scrollToTop($event)"
+        aria-label="Voltar ao início - Felipe Lima de Oliveira"
+      >
+        <span class="logo-mark" aria-hidden="true">&#123; F &#125;</span>
+        <span class="logo-text">
+          <span class="full-name">Felipe Lima de Oliveira</span>
+          <span class="short-name">Felipe Lima</span>
+        </span>
+      </a>
+
+      <div class="nav-actions">
+        <nav
+          id="primary-navigation"
+          class="nav-links"
+          [class.open]="menuOpen()"
+          aria-label="Navegação principal"
+        >
+          <ul>
+            @for (item of navItems; track item.id) {
+              <li>
+                <a
+                  [href]="'#' + item.id"
+                  [class.active]="activeSection() === item.id"
+                  (click)="scrollToSection(item.id, $event)"
+                >
+                  <span class="nav-index" aria-hidden="true">{{ item.index }}</span>
+                  <span>{{ item.label }}</span>
+                </a>
+              </li>
+            }
+          </ul>
+        </nav>
+
+        <button
+          type="button"
+          class="theme-toggle"
+          (click)="themeService.toggleTheme()"
+          [attr.aria-pressed]="themeService.isDark()"
+          [attr.aria-label]="themeService.isDark() ? 'Ativar modo claro' : 'Ativar modo noturno'"
+          [attr.title]="themeService.isDark() ? 'Modo claro' : 'Modo noturno'"
+        >
+          <i
+            [class]="themeService.isDark() ? 'pi pi-sun' : 'pi pi-moon'"
+            aria-hidden="true"
+          ></i>
+        </button>
+
+        <button
+          type="button"
+          class="hamburger"
+          (click)="toggleMenu()"
+          [class.active]="menuOpen()"
+          [attr.aria-expanded]="menuOpen()"
+          aria-controls="primary-navigation"
+          aria-label="Alternar menu de navegação"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
       </div>
 
-      <button class="hamburger" (click)="toggleMenu()" [class.active]="menuOpen()">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-
-      <nav class="nav-links" [class.open]="menuOpen()">
-        <ul>
-          <li>
-            <a href="#curriculo" [class.active]="activeSection() === 'curriculo'" (click)="closeMenu()">Curriculo</a>
-          </li>
-          <li>
-            <a href="#projetos" [class.active]="activeSection() === 'projetos'" (click)="closeMenu()">Projetos</a>
-          </li>
-          <li>
-            <a href="#artigos" [class.active]="activeSection() === 'artigos'" (click)="closeMenu()">Artigos</a>
-          </li>
-          <li>
-            <a href="#contato" [class.active]="activeSection() === 'contato'" (click)="closeMenu()">Contato</a>
-          </li>
-        </ul>
-      </nav>
+      @if (menuOpen()) {
+        <div class="nav-backdrop" (click)="closeMenu()" aria-hidden="true"></div>
+      }
     </div>
   </header>
 
@@ -56,4 +99,20 @@
       <app-contato></app-contato>
     </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-copy">
+        &copy; {{ currentYear }} Felipe Lima de Oliveira. Desenvolvido com Angular &amp; TypeScript.
+      </p>
+      <a
+        href="#resumo"
+        class="footer-top"
+        (click)="scrollToTop($event)"
+      >
+        Voltar ao topo
+        <i class="pi pi-arrow-up" aria-hidden="true"></i>
+      </a>
+    </div>
+  </footer>
 </div>

@@ -1,56 +1,41 @@
 import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { CardModule } from 'primeng/card';
+import { RevealOnScrollDirective } from '../../directives/reveal-on-scroll.directive';
 
-interface Project {
+export interface Project {
   image: string;
+  category: string;
   title: string;
   description: string;
+  tags: string[];
   link: string;
 }
-
-import { AnimateOnScrollModule } from 'primeng/animateonscroll';
 
 @Component({
   selector: 'app-projetos',
   standalone: true,
-  imports: [CommonModule, CardModule, AnimateOnScrollModule],
+  imports: [RevealOnScrollDirective],
   templateUrl: './projetos.html',
   styleUrl: './projetos.scss',
 })
 export class ProjetosComponent {
-  projects: Project[] = [
+  readonly projects: Project[] = [
     {
       image: 'image/finflow.png',
+      category: 'Finanças & Full-Stack',
       title: 'FinFlow',
-      description: 'Um gerenciador financeiro moderno, open-source e minimalista construído com Next.js, TailwindCSS e Supabase.',
-      link: 'https://finflow-pink.vercel.app'
+      description:
+        'Gerenciador financeiro moderno, open-source e minimalista para controle de entradas, saídas e relatórios.',
+      tags: ['Next.js', 'TailwindCSS', 'Supabase'],
+      link: 'https://finflow-pink.vercel.app',
     },
     {
       image: 'image/plano-estudo-aws.png',
+      category: 'Cloud & Educação',
       title: 'Plano de Estudo AWS',
-      description: 'Plano de estudos para ajudar na preparação para o exame AWS Certified Developer Associate e AWS AI Practitioner desenvolvido com React + Vite',
-      link: 'https://felipelima91.github.io/plan-study-aws/'
+      description:
+        'Aplicação de acompanhamento de estudos para preparação aos exames AWS Certified Developer Associate e AWS AI Practitioner.',
+      tags: ['React', 'Vite', 'AWS'],
+      link: 'https://felipelima91.github.io/plan-study-aws/',
     },
-    // {
-    //   image: 'https://primefaces.org/cdn/primeng/images/usercard.png',
-    //   title: 'Projeto 3',
-    //   description: 'Descrição do projeto 3. Informações adicionais.',
-    //   link: '#'
-    // },
-    // {
-    //   image: 'https://primefaces.org/cdn/primeng/images/usercard.png',
-    //   title: 'Projeto 3',
-    //   description: 'Descrição do projeto 3. Informações adicionais.',
-    //   link: '#'
-    // }
   ];
-
-  openLink(link: string) {
-    if (link && link !== '#') {
-      window.open(link, '_blank');
-    } else {
-       console.log('Card clicked');
-    }
-  }
 }

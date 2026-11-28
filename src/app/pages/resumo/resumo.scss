@@ -1,213 +1,245 @@
-
-.resumo-container {
-  display: flex;
-  justify-content: flex-start;
-  align-items: center;
-  text-align: left;
+:host {
+  display: block;
   width: 100%;
-  background-color: #1e1e1e; // VS Code dark theme background
-  border-radius: 12px;
-  padding: 2.5rem;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-  font-family: 'Fira Code', 'Consolas', 'Monaco', monospace;
-  position: relative;
+}
+
+.resumo-wrapper {
+  width: 100%;
+}
+
+.editor-window {
+  width: 100%;
+  background: var(--bg-editor);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-editor);
+  box-shadow: var(--shadow-lg);
   overflow: hidden;
-  
-  // Window dots decoration (like macOS)
-  &::before {
-    content: '';
-    position: absolute;
-    top: 12px;
-    left: 16px;
-    width: 12px;
-    height: 12px;
-    background: #ff5f56;
+  color: #e6e8ec;
+  font-family: var(--font-mono);
+}
+
+.editor-titlebar,
+.editor-statusbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.25rem;
+}
+
+.editor-titlebar {
+  height: 44px;
+  background: var(--bg-editor-chrome);
+  border-bottom: 1px solid hsla(0, 0%, 100%, 0.07);
+}
+
+.window-controls {
+  display: flex;
+  gap: 8px;
+
+  .dot {
+    width: 11px;
+    height: 11px;
     border-radius: 50%;
-    box-shadow: 
-      20px 0 0 #ffbd2e,
-      40px 0 0 #27c93f;
+  }
+  .dot-close { background: #ff5f56; }
+  .dot-minimize { background: #ffbd2e; }
+  .dot-maximize { background: #27c93f; }
+}
+
+.editor-tabs {
+  display: flex;
+  height: 100%;
+}
+
+.editor-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 1rem;
+  font-size: 0.78rem;
+  color: #d4d7dd;
+  background: var(--bg-editor);
+  border-top: 2px solid #e59876;
+  border-inline: 1px solid hsla(0, 0%, 100%, 0.06);
+
+  .tab-lang {
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: #6cb6ff;
   }
 }
 
+.editor-branch,
+.status-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.73rem;
+  color: #8b949e;
+}
+
+.editor-body {
+  display: flex;
+  gap: 1.75rem;
+  padding: 3rem 2.75rem 2.75rem 2rem;
+  background-image: radial-gradient(circle at 85% 15%, hsla(210, 80%, 60%, 0.07) 0%, transparent 45%);
+}
+
+.line-gutter {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0.25rem 0;
+  font-size: 0.8rem;
+  line-height: 2;
+  color: #49505e;
+  user-select: none;
+  text-align: right;
+  min-width: 1.5rem;
+}
+
 .content-wrapper {
-  max-width: 900px;
+  flex: 1;
+  min-width: 0;
 }
 
 .intro-text {
-  font-size: 1.2rem;
-  font-weight: 400;
-  color: #ffffff; // Branco
-  margin: 0 0 0.5rem 0;
-  text-transform: none;
-  letter-spacing: 0.5px;
-  font-family: 'Fira Code', monospace;
+  font-size: clamp(0.92rem, 1.4vw, 1.1rem);
+  color: #a9b1bd;
+  margin: 0 0 0.65rem;
 }
 
-.bio-text {
-  font-size: 3rem;
-  font-weight: 400;
-  line-height: 1.3;
-  color: #ffffff;
+.bio-heading {
+  font-size: clamp(1.3rem, 4.1vw, 2.85rem);
+  font-weight: 500;
+  line-height: 1.28;
+  letter-spacing: -0.02em;
   margin: 0;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  font-family: 'Fira Code', monospace;
+  max-width: 100%;
+}
 
-  .highlight-name {
-    color: #ce9178; // Laranja VS Code (string color)
-    font-weight: 500;
+.highlight-name {
+  color: #e59876;
+  font-weight: 600;
+}
+
+.role-text {
+  color: #6cb6ff;
+}
+
+.typing-line {
+  display: inline-grid;
+  max-width: 100%;
+
+  .typing-ghost {
+    grid-area: 1 / 1;
+    visibility: hidden;
+    white-space: nowrap;
+    padding-right: 6px;
+    border-right: 0.12em solid transparent;
   }
 
-  .role-text {
-    color: #569cd6; // Azul VS Code (keyword color)
-    font-weight: 400;
-  }
-
-  .typing-line {
-    position: relative;
-    display: inline-grid;
-    
-    .typing-ghost {
-      grid-area: 1 / 1;
-      visibility: hidden;
-      white-space: nowrap;
-      padding-right: 5px;
-      border-right: .1em solid transparent;
-    }
-
-    .typing-wrapper {
-      grid-area: 1 / 1;
-      overflow: hidden;
-      white-space: nowrap;
-      width: 0;
-      padding-right: 5px;
-    }
-  }
-
-  // Animation for "Felipe," - starts after 2s delay
-  // Cursor visible during typing, then hides when role starts
-  .typing-name {
-    border-right: .15em solid #ffffff; // Cursor branco
-    animation: 
-      typing-name 1s steps(8, end) 2s forwards,
-      blink-caret .75s step-end 2s 2,  // Blink only during Felipe typing
-      hide-caret 0s 3s forwards;        // Hide cursor when Felipe done
-  }
-
-  // Animation for "desenvolvedor de software"
-  // Cursor appears when starts and stays visible at end
-  .typing-role {
-    border-right: .15em solid transparent;  // Starts invisible
-    animation: 
-      typing-role 2s steps(24, end) 3s forwards,
-      show-caret 0s 3s forwards,           // Show cursor when role starts
-      blink-caret-final .75s step-end 3s infinite;  // Keep blinking forever
-  }
-
-  .description-text {
-    margin-top: 1rem;
-    font-size: 1.2rem;
-    line-height: 1.6;
-    color: #6a9955; // Verde VS Code (comment color)
-    opacity: 0;
-    animation: fadeIn 1s ease-out 5.5s forwards;
-    font-family: 'Fira Code', monospace;
-    
-    // Prefixo de comentário
-    &::before {
-      content: '// ';
-      color: #6a9955;
-    }
+  .typing-wrapper {
+    grid-area: 1 / 1;
+    overflow: hidden;
+    white-space: nowrap;
+    width: 0;
+    padding-right: 6px;
   }
 }
 
-@media (max-width: 768px) {
-  .resumo-container {
-    padding: 2.5rem 1.5rem 2rem 1.5rem;
-    border-radius: 0; // Sem bordas arredondadas - edge to edge
-    margin: 0; // Sem margem lateral
-    min-height: calc(100vh - 80px); // Ocupa tela toda menos header
-    
-    // Bolinhas menores no mobile
-    &::before {
-      top: 10px;
-      left: 14px;
-      width: 10px;
-      height: 10px;
-      box-shadow: 
-        16px 0 0 #ffbd2e,
-        32px 0 0 #27c93f;
-    }
-  }
+.typing-name {
+  border-right: 0.12em solid #e6e8ec;
+  animation:
+    typing-reveal 0.6s steps(7, end) 0.2s forwards,
+    blink-caret 0.7s step-end 0.2s 2,
+    hide-caret 0s 0.85s forwards;
+}
 
-  .content-wrapper {
-    margin-top: 0.5rem;
-  }
+.typing-role {
+  border-right: 0.12em solid transparent;
+  animation:
+    typing-reveal 1.15s steps(25, end) 0.85s forwards,
+    show-caret 0s 0.85s forwards,
+    blink-caret 0.8s step-end 0.85s infinite;
+}
 
-  .intro-text {
-    font-size: 0.75rem;
-    letter-spacing: 0.3px;
-    margin-bottom: 0.3rem;
-  }
+.description-text {
+  margin: 1.5rem 0 0;
+  max-width: 66ch;
+  font-size: clamp(0.9rem, 1.3vw, 1.05rem);
+  line-height: 1.7;
+  color: #7eb77f;
+  opacity: 0;
+  animation: fadeIn 650ms ease-out 1.6s forwards;
 
-  .bio-text {
-    font-size: 1.4rem;
-    line-height: 1.3;
-
-    .description-text {
-      font-size: 0.75rem;
-      margin-top: 0.8rem;
-      line-height: 1.5;
-      word-break: break-word;
-    }
+  &::before {
+    content: '// ';
+    color: #5c8a5d;
   }
 }
 
-// Extra small devices
-@media (max-width: 480px) {
-  .resumo-container {
-    padding: 1.8rem 0.8rem 1.2rem 0.8rem;
-    margin: 0 0.25rem;
-  }
-
-  .bio-text {
-    font-size: 1.2rem;
-
-    .description-text {
-      font-size: 0.7rem;
-    }
-  }
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+  margin-top: 2.15rem;
+  font-family: var(--font-sans);
 }
 
-@keyframes typing-name {
-  from { width: 0 }
-  to { width: 100% }
+.hero-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.78rem 1.35rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast);
 }
 
-@keyframes typing-role {
-  from { width: 0 }
-  to { width: 100% }
+.hero-btn-primary {
+  background: #e59876;
+  color: #15171c;
+  &:hover { background: #eeaa8b; transform: translateY(-2px); }
 }
 
-@keyframes blink-caret {
-  from, to { border-color: transparent }
-  50% { border-color: #ffffff } // Cursor branco
+.hero-btn-ghost {
+  background: hsla(0, 0%, 100%, 0.06);
+  color: #f0f2f5;
+  border: 1px solid hsla(0, 0%, 100%, 0.14);
+  &:hover { background: hsla(0, 0%, 100%, 0.12); transform: translateY(-2px); }
 }
 
-@keyframes blink-caret-final {
-  from, to { border-right-color: transparent }
-  50% { border-right-color: #ffffff }
+.hero-btn-link {
+  color: #a9b1bd;
+  padding-inline: 0.75rem;
+  &:hover { color: #fff; }
 }
 
-@keyframes hide-caret {
-  to { border-right-color: transparent; }
+.editor-statusbar {
+  padding-block: 0.5rem;
+  background: hsl(222, 16%, 8%);
+  border-top: 1px solid hsla(0, 0%, 100%, 0.06);
 }
 
-@keyframes show-caret {
-  to { border-right-color: #ffffff; }
+.status-left,
+.status-right {
+  display: flex;
+  gap: 1.15rem;
 }
 
-@keyframes fadeIn {
-  to { opacity: 1 }
+.status-branch { color: #e59876; }
+
+@media (max-width: 720px) {
+  .editor-body { padding: 2rem 1.35rem; gap: 1rem; }
+  .line-gutter, .editor-branch, .status-hide-sm { display: none; }
+  .bio-heading { font-size: clamp(1.04rem, 4.45vw, 1.8rem); }
+  .hero-actions { margin-top: 1.65rem; }
+  .hero-btn { padding: 0.72rem 1.1rem; font-size: 0.88rem; }
 }
