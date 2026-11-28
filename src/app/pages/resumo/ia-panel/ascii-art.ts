@@ -39,6 +39,8 @@ export interface AsciiItem {
   /** Selo exibido à direita do nome, ex: "usar", "criar". */
   badge: string;
   description: string;
+  /** Mini desenho opcional (uma linha colorida por item), exibido após a descrição. */
+  diagram?: AsciiLine[];
   tags: string[];
 }
 
@@ -138,6 +140,10 @@ export function renderItem(item: AsciiItem): AsciiLine[] {
 
   for (const textLine of wrapText(item.description, INNER_WIDTH - indent.length)) {
     lines.push(boxRow([seg(indent), seg(textLine, 'default')]));
+  }
+
+  for (const diagramLine of item.diagram ?? []) {
+    lines.push(boxRow([seg(indent), ...diagramLine]));
   }
 
   const tagsText = item.tags.map((tag) => `#${tag}`).join(' ');

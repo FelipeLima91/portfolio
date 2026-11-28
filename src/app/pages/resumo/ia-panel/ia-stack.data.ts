@@ -185,6 +185,35 @@ export const IA_SECTIONS: AsciiSection[] = [
         tags: ['vitest', 'playwright', 'tdd'],
       },
       {
+        name: 'Regressão visual com Playwright',
+        badge: 'automatizo',
+        description:
+          'Automação que tira print de cada tela e compara com a versão aprovada: mudou sem querer, o teste quebra.',
+        tags: ['playwright', 'testes-regressivos', 'screenshots'],
+      },
+      {
+        name: 'Acessibilidade com Playwright',
+        badge: 'valido',
+        description:
+          'Print de cada tela com o foco desenhado em cada elemento e a sequência do Tab numerada e ligada por linhas:',
+        diagram: [
+          [],
+          [
+            seg('[1]', 'accent'),
+            seg('──>', 'muted'),
+            seg('[2]', 'accent'),
+            seg('──>', 'muted'),
+            seg('[3]', 'accent'),
+            seg('──>', 'muted'),
+            seg('[4]', 'accent'),
+            seg('  ordem do Tab', 'comment'),
+          ],
+          [seg('^^^   ^^^   ^^^   ^^^', 'ok'), seg('  foco visível', 'comment')],
+          [],
+        ],
+        tags: ['a11y', 'foco', 'navegacao-por-teclado', 'wcag'],
+      },
+      {
         name: 'Quality gate',
         badge: 'exijo',
         description:
