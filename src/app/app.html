@@ -28,6 +28,12 @@
           aria-label="Navegação principal"
         >
           <ul>
+            <li>
+              <a href="#resumo" class="nav-ia" (click)="openIaTab($event)">
+                <i class="pi pi-sparkles nav-ia-icon" aria-hidden="true"></i>
+                <span>IA</span>
+              </a>
+            </li>
             @for (item of navItems; track item.id) {
               <li>
                 <a

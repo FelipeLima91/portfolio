@@ -175,6 +175,8 @@
   }
 }
 
+.nav-ia-icon { color: #c9a227; font-size: 0.8rem; }
+
 @media (max-width: 820px) {
   .top-nav { padding: 0.85rem 1.25rem; }
   .full-name { display: none; }
@@ -200,10 +202,20 @@
     border-left: 1px solid var(--border-subtle);
     padding: 5.25rem 1.5rem 2rem;
     z-index: 1001;
-    transition: right var(--transition-base);
+    /*
+     * Menu fechado = invisível. "visibility: hidden" tira os links da ordem do Tab
+     * e da leitura de tela. A troca de visibilidade espera a animação terminar
+     * (delay), para o menu continuar deslizando ao fechar.
+     */
+    visibility: hidden;
+    transition: right var(--transition-base), visibility 0s linear 280ms;
     box-shadow: -12px 0 36px hsla(225, 14%, 6%, 0.28);
 
-    &.open { right: 0; }
+    &.open {
+      right: 0;
+      visibility: visible;
+      transition: right var(--transition-base), visibility 0s;
+    }
 
     ul { flex-direction: column; align-items: stretch; gap: 0.4rem; }
     a { width: 100%; padding: 0.85rem 1rem; font-size: 1rem; }
