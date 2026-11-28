@@ -21,7 +21,11 @@
             (click)="selectTab(tab.id)"
             (keydown)="onTabKeydown($event)"
           >
-            <span class="tab-lang" [class]="'tab-lang-' + tab.id" aria-hidden="true">{{ tab.lang }}</span>
+            @if (tab.icon) {
+              <i class="tab-lang pi" [class]="tab.icon + ' tab-lang-' + tab.id" aria-hidden="true"></i>
+            } @else {
+              <span class="tab-lang" [class]="'tab-lang-' + tab.id" aria-hidden="true">{{ tab.lang }}</span>
+            }
             <span>{{ tab.fileName }}</span>
           </button>
         }

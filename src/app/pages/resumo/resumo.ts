@@ -9,7 +9,9 @@ export interface EditorTab {
   id: EditorTabId;
   fileName: string;
   /** Sigla exibida antes do nome do arquivo, como nos editores de código. */
-  lang: string;
+  lang?: string;
+  /** Ícone do PrimeIcons exibido no lugar da sigla (ex: "pi-sparkles"). */
+  icon?: string;
 }
 
 @Component({
@@ -24,7 +26,7 @@ export class ResumoComponent {
 
   readonly tabs: EditorTab[] = [
     { id: 'resumo', fileName: 'felipe-lima.ts', lang: 'TS' },
-    { id: 'ia', fileName: 'ia-stack.md', lang: 'MD' },
+    { id: 'ia', fileName: 'ia-stack.md', icon: 'pi-sparkles' },
   ];
 
   readonly activeTab = signal<EditorTabId>('resumo');
