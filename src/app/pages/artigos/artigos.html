@@ -2,18 +2,56 @@
   <div class="artigos-header">
     <div class="section-header">
       <span class="section-eyebrow">03 // Artigos &amp; Notas Técnicas</span>
-      <h2 class="section-title">Artigos em breve</h2>
+      <h2 class="section-title">Artigos &amp; notas técnicas</h2>
       <p class="section-subtitle">
-        Estou preparando textos práticos para compartilhar aprendizados sobre desenvolvimento
-        front-end, serviços AWS e observabilidade.
+        Textos práticos sobre o que eu aplico no dia a dia: acessibilidade, IA, front-end e AWS.
       </p>
     </div>
 
     <span class="status-badge">
       <i class="pi pi-pencil" aria-hidden="true"></i>
-      Em preparação
+      1 publicado · {{ upcomingTopics.length }} em preparação
     </span>
   </div>
+
+  <!--
+    <details>/<summary> é um "abre e fecha" nativo do HTML: acessível por teclado
+    e leitor de tela sem nenhuma linha de JavaScript.
+  -->
+  <article class="featured-article">
+    <details>
+      <summary>
+        <span class="topic-index" aria-hidden="true">01</span>
+        <span class="featured-head">
+          <span class="topic-tag">{{ featured.topic }} · {{ featured.readingTime }}</span>
+          <span class="featured-title">{{ featured.title }}</span>
+          <span class="topic-summary">{{ featured.summary }}</span>
+        </span>
+        <span class="featured-toggle">
+          <span class="toggle-open">Ler artigo</span>
+          <span class="toggle-close">Fechar</span>
+          <i class="pi pi-chevron-down" aria-hidden="true"></i>
+        </span>
+      </summary>
+
+      <div class="featured-body">
+        @for (section of featured.sections; track section.heading) {
+          <h3>{{ section.heading }}</h3>
+          @for (paragraph of section.paragraphs; track $index) {
+            <p>{{ paragraph }}</p>
+          }
+          @if (section.code) {
+            <pre><code>{{ section.code }}</code></pre>
+          }
+        }
+
+        <a class="featured-source" [href]="featured.sourceLink" target="_blank" rel="noopener noreferrer">
+          Ver o código completo no GitHub
+          <i class="pi pi-arrow-up-right" aria-hidden="true"></i>
+        </a>
+      </div>
+    </details>
+  </article>
 
   <div class="topics-list">
     @for (item of upcomingTopics; track item.index) {

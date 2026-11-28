@@ -28,6 +28,106 @@
   }
 }
 
+/* ---------- Artigo publicado (abre e fecha com <details>) ---------- */
+
+.featured-article {
+  margin-bottom: 2rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--accent-copper);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.featured-article summary {
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  gap: 1rem 1.5rem;
+  align-items: center;
+  padding: 1.5rem 1.25rem 1.5rem 0.75rem;
+  cursor: pointer;
+  list-style: none;
+  border-radius: var(--radius-md);
+
+  &::-webkit-details-marker { display: none; }
+  &:hover { background-color: var(--row-hover-bg); }
+  &:focus-visible { outline: 2px solid var(--accent-copper); outline-offset: 2px; }
+}
+
+.featured-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.featured-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+.featured-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--accent-copper);
+  white-space: nowrap;
+
+  .pi { transition: transform var(--transition-fast); }
+}
+
+.toggle-close { display: none; }
+
+details[open] {
+  .toggle-open { display: none; }
+  .toggle-close { display: inline; }
+  .featured-toggle .pi { transform: rotate(180deg); }
+}
+
+.featured-body {
+  padding: 0 1.5rem 1.75rem calc(44px + 2.25rem);
+  max-width: 78ch;
+  color: var(--text-secondary);
+  line-height: 1.75;
+
+  h3 {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    color: var(--text-primary);
+    margin: 1.5rem 0 0.4rem;
+  }
+
+  p { margin: 0 0 0.85rem; }
+
+  pre {
+    margin: 0.5rem 0 1rem;
+    padding: 1rem 1.15rem;
+    overflow-x: auto;
+    border-radius: var(--radius-sm);
+    background: var(--bg-editor);
+    color: #d4d7dd;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    line-height: 1.6;
+  }
+}
+
+.featured-source {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+  font-weight: 600;
+  color: var(--accent-copper);
+  text-decoration: none;
+
+  &:hover { text-decoration: underline; }
+}
+
 .topics-list {
   display: flex;
   flex-direction: column;
@@ -104,4 +204,8 @@
     justify-self: start;
     margin-top: 0.25rem;
   }
+
+  .featured-article summary { grid-template-columns: 1fr; gap: 0.6rem; padding: 1.25rem; }
+  .featured-article summary > .topic-index { display: none; }
+  .featured-body { padding: 0 1.25rem 1.5rem; }
 }
