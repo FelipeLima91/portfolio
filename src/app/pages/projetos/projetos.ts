@@ -20,7 +20,7 @@ export interface Project {
 export class ProjetosComponent {
   readonly projects: Project[] = [
     {
-      image: 'image/finflow.png',
+      image: 'image/finflow.webp',
       category: 'Finanças & Full-Stack',
       title: 'FinFlow',
       description:
@@ -29,7 +29,7 @@ export class ProjetosComponent {
       link: 'https://finflow-pink.vercel.app',
     },
     {
-      image: 'image/plano-estudo-aws.png',
+      image: 'image/plano-estudo-aws.webp',
       category: 'Cloud & Educação',
       title: 'Plano de Estudo AWS',
       description:
@@ -38,13 +38,22 @@ export class ProjetosComponent {
       link: 'https://felipelima91.github.io/plan-study-aws/',
     },
     {
-      image: 'image/assp.png',
+      image: 'image/assp.webp',
       category: 'Impacto Social · Coletivo & Voluntário',
       title: 'ASSP - Associação dos Surdos de SP',
       description:
         'Contribuição coletiva e voluntária para a plataforma institucional da Associação dos Surdos de São Paulo, promovendo inclusão, cultura surda e direitos da comunidade. Responsável por todo o System Design do front-end.',
       tags: ['Angular', 'Firebase', 'System Design', 'Administração'],
       link: 'https://www.assp.org.br/',
+    },
+    {
+      image: 'image/a11y-tab-order.webp',
+      category: 'Acessibilidade · Automação',
+      title: 'Auditoria de teclado com Playwright',
+      description:
+        'Script que percorre cada tela com Tab, desenha o foco e a ordem de navegação numerada e ligada por linhas, e aponta foco invisível ou fora da tela. Aplicado neste próprio portfólio.',
+      tags: ['Playwright', 'Acessibilidade', 'Testes regressivos'],
+      link: 'https://github.com/FelipeLima91/portfolio/blob/main/scripts/a11y-tab-order.mjs',
     },
   ];
 }
