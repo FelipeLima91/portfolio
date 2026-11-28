@@ -1,0 +1,23 @@
+<div class="ia-panel">
+  <div class="ascii-block ascii-banner" role="img" aria-label="IA: agentes de IA, MCP, automação e testes">
+    @for (line of banner; track $index) {
+      <div class="ascii-line">@for (part of line; track $index) {<span [class]="'tone-' + part.tone">{{ part.text }}</span>}</div>
+    }
+  </div>
+
+  <div class="ascii-grid">
+    @for (block of blocks; track block.id) {
+      <div class="ascii-block" role="img" [attr.aria-label]="block.label">
+        @for (line of block.lines; track $index) {
+          <div class="ascii-line">@for (part of line; track $index) {<span [class]="'tone-' + part.tone">{{ part.text }}</span>}</div>
+        }
+      </div>
+    }
+  </div>
+
+  <div class="ascii-block ascii-footer" role="img" aria-label="Fluxo: issue, agente com MCP, testes, pull request e review">
+    <div class="ascii-line"><span class="tone-comment"># fluxo de trabalho</span></div>
+    <div class="ascii-line">@for (part of pipeline; track $index) {<span [class]="'tone-' + part.tone">{{ part.text }}</span>}</div>
+    <div class="ascii-line"><span class="tone-muted">$ </span><span class="cursor" aria-hidden="true"></span></div>
+  </div>
+</div>

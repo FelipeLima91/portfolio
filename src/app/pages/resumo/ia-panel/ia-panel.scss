@@ -1,0 +1,65 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.ia-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  /* Se a tela for estreita demais, rola só o painel — nunca a página inteira. */
+  overflow-x: auto;
+  font-size: clamp(0.55rem, 2.65vw, 0.85rem);
+  line-height: 1.5;
+}
+
+.ascii-block {
+  width: max-content;
+  /* Fira Code tem ligaduras (ex: "->" vira uma seta). Desligamos para manter o ASCII puro. */
+  font-variant-ligatures: none;
+  font-feature-settings: 'liga' 0, 'calt' 0;
+}
+
+.ascii-line {
+  white-space: pre;
+  min-height: 1.5em;
+}
+
+.ascii-grid {
+  display: grid;
+  grid-template-columns: max-content;
+  gap: 1.5rem 2.25rem;
+}
+
+/* Em telas largas, as caixas ficam lado a lado (2 colunas). */
+@media (min-width: 1040px) {
+  .ascii-grid {
+    grid-template-columns: repeat(2, max-content);
+  }
+}
+
+/* Paleta igual à do editor do resumo (sempre escura, nos dois temas). */
+.tone-default { color: #d4d7dd; }
+.tone-muted { color: #5a6270; }
+.tone-accent { color: #e59876; }
+.tone-keyword { color: #6cb6ff; }
+.tone-string { color: #a5d6a7; }
+.tone-comment { color: #7eb77f; }
+.tone-ok { color: #e5c07b; }
+
+.cursor {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.1em;
+  vertical-align: text-bottom;
+  background: #e6e8ec;
+  animation: blink-caret 1s step-end infinite;
+}
+
+@keyframes blink-caret {
+  50% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor { animation: none; }
+}

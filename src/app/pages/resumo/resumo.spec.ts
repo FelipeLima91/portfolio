@@ -25,4 +25,24 @@ describe('ResumoComponent', () => {
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelector('h1')?.textContent).toContain('desenvolvedor de software');
   });
+
+  it('should switch to the IA tab when clicked', () => {
+    const compiled = fixture.nativeElement as HTMLElement;
+    const iaTab = compiled.querySelector<HTMLButtonElement>('#tab-ia');
+    iaTab?.click();
+    fixture.detectChanges();
+
+    expect(component.activeTab()).toBe('ia');
+    expect(iaTab?.getAttribute('aria-selected')).toBe('true');
+    expect(compiled.querySelector<HTMLElement>('#panel-ia')?.hidden).toBe(false);
+    expect(compiled.querySelector<HTMLElement>('#panel-resumo')?.hidden).toBe(true);
+  });
+
+  it('should move between tabs with the arrow keys', () => {
+    component.onTabKeydown(new KeyboardEvent('keydown', { key: 'ArrowRight' }));
+    expect(component.activeTab()).toBe('ia');
+
+    component.onTabKeydown(new KeyboardEvent('keydown', { key: 'ArrowRight' }));
+    expect(component.activeTab()).toBe('resumo');
+  });
 });
