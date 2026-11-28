@@ -1,8 +1,19 @@
-/** Um trecho do artigo: subtítulo, parágrafos e, opcionalmente, um bloco de código. */
+/** Imagem do artigo: versão leve na página e versão grande para ampliar. */
+export interface ArticleFigure {
+  src: string;
+  fullSrc: string;
+  width: number;
+  height: number;
+  alt: string;
+  caption: string;
+}
+
+/** Um trecho do artigo: subtítulo, parágrafos e, opcionalmente, código e imagem. */
 export interface ArticleSection {
   heading: string;
   paragraphs: string[];
   code?: string;
+  figure?: ArticleFigure;
 }
 
 export interface PublishedArticle {
@@ -47,6 +58,15 @@ export const FEATURED_ARTICLE: PublishedArticle = {
   if (!stop) break; // o foco voltou para o <body>: fim da página
   stops.push({ order, ...stop });
 }`,
+      figure: {
+        src: 'image/a11y-tab-order.webp',
+        fullSrc: 'image/a11y-tab-order-full.webp',
+        width: 1200,
+        height: 791,
+        alt: 'Topo deste portfólio com cada elemento focável contornado em azul, numerado de 1 a 13 na ordem do Tab e ligado ao próximo por uma linha tracejada com seta.',
+        caption:
+          'Resultado do script no topo deste portfólio: cada foco numerado na ordem do Tab, do logo (1) ao botão "Entrar em contato" (13). Em vermelho, apareceriam os focos sem indicação visual.',
+      },
     },
     {
       heading: 'O bug que ele encontrou',

@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, ElementRef, signal, viewChild } from '@angular/core';
 import { RevealOnScrollDirective } from '../../directives/reveal-on-scroll.directive';
 import {
+  ArticleFigure,
   FEATURED_ARTICLE,
   PublishedArticle,
   UPCOMING_TOPICS,
@@ -25,5 +26,43 @@ export class ArtigosComponent {
 
   get upcomingTopics(): UpcomingTopic[] {
     return UPCOMING_TOPICS;
+  }
+
+  // ---------- Imagem ampliada ("lightbox") ----------
+
+  private readonly lightbox = viewChild.required<ElementRef<HTMLDialogElement>>('lightbox');
+
+  /** Imagem aberta em tela cheia (null = fechada). */
+  readonly zoomed = signal<ArticleFigure | null>(null);
+
+  openImage(figure: ArticleFigure): void {
+    this.zoomed.set(figure);
+    const dialog = this.lightbox().nativeElement;
+    // <dialog> nativo: deixa o resto da página inerte, fecha com Esc e devolve o foco.
+    // setTimeout espera o Angular desenhar o conteúdo, para o foco cair no botão
+    // "Fechar" (autofocus) e não na janela inteira.
+    setTimeout(() => {
+      if (typeof dialog.showModal === 'function') {
+        dialog.showModal();
+      } else {
+        dialog.setAttribute('open', '');
+      }
+    });
+  }
+
+  closeImage(): void {
+    const dialog = this.lightbox().nativeElement;
+    if (typeof dialog.close === 'function' && dialog.open) {
+      dialog.close();
+    }
+    dialog.removeAttribute('open');
+    this.zoomed.set(null);
+  }
+
+  /** Clique no fundo escuro (fora da imagem) também fecha. */
+  onLightboxClick(event: MouseEvent): void {
+    if (event.target === this.lightbox().nativeElement) {
+      this.closeImage();
+    }
   }
 }

@@ -43,6 +43,18 @@
           @if (section.code) {
             <pre><code>{{ section.code }}</code></pre>
           }
+          @if (section.figure; as figure) {
+            <figure class="article-figure">
+              <button type="button" class="figure-zoom" (click)="openImage(figure)">
+                <img [src]="figure.src" [alt]="figure.alt" [width]="figure.width" [height]="figure.height" loading="lazy" />
+                <span class="zoom-hint">
+                  <i class="pi pi-search-plus" aria-hidden="true"></i>
+                  Ampliar imagem
+                </span>
+              </button>
+              <figcaption>{{ figure.caption }}</figcaption>
+            </figure>
+          }
         }
 
         <a class="featured-source" [href]="featured.sourceLink" target="_blank" rel="noopener noreferrer">
@@ -52,6 +64,26 @@
       </div>
     </details>
   </article>
+
+  <!-- Imagem do artigo em tela cheia, em alta resolução -->
+  <dialog #lightbox class="lightbox" aria-label="Imagem ampliada" (click)="onLightboxClick($event)" (close)="zoomed.set(null)">
+    @if (zoomed(); as image) {
+      <div class="lightbox-content">
+        <img [src]="image.fullSrc" [alt]="image.alt" />
+        <div class="lightbox-bar">
+          <p>{{ image.caption }}</p>
+          <a [href]="image.fullSrc" target="_blank" rel="noopener noreferrer">
+            Abrir em nova aba
+            <i class="pi pi-external-link" aria-hidden="true"></i>
+          </a>
+          <button type="button" class="lightbox-close" autofocus (click)="closeImage()">
+            Fechar
+            <kbd>Esc</kbd>
+          </button>
+        </div>
+      </div>
+    }
+  </dialog>
 
   <div class="topics-list">
     @for (item of upcomingTopics; track item.index) {
