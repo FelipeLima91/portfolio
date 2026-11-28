@@ -45,4 +45,10 @@ describe('ResumoComponent', () => {
     component.onTabKeydown(new KeyboardEvent('keydown', { key: 'ArrowRight' }));
     expect(component.activeTab()).toBe('resumo');
   });
+
+  it('should open the IA tab from the hero button', () => {
+    const button = (fixture.nativeElement as HTMLElement).querySelector<HTMLButtonElement>('.hero-btn-ia');
+    button?.click();
+    expect(component.activeTab()).toBe('ia');
+  });
 });

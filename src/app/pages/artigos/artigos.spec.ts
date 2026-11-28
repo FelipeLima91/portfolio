@@ -20,4 +20,11 @@ describe('ArtigosComponent', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('should render the published article collapsed inside a <details>', () => {
+    const compiled = fixture.nativeElement as HTMLElement;
+    const details = compiled.querySelector('details');
+    expect(details?.open).toBe(false);
+    expect(compiled.querySelector('summary')?.textContent).toContain('Playwright');
+  });
 });

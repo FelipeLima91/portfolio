@@ -1,9 +1,7 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RevealOnScrollDirective } from '../../directives/reveal-on-scroll.directive';
+import { EditorTabId, EditorTabsService } from '../../services/editor-tabs.service';
 import { IaPanelComponent } from './ia-panel/ia-panel';
-
-/** Identificador de cada aba do "editor" do resumo. */
-export type EditorTabId = 'resumo' | 'ia';
 
 export interface EditorTab {
   id: EditorTabId;
@@ -29,10 +27,18 @@ export class ResumoComponent {
     { id: 'ia', fileName: 'ia-stack.md', icon: 'pi-sparkles' },
   ];
 
-  readonly activeTab = signal<EditorTabId>('resumo');
+  private readonly editorTabs = inject(EditorTabsService);
+
+  /** A aba ativa vem do serviço, para o menu de cima também poder trocá-la. */
+  readonly activeTab = this.editorTabs.activeTab;
 
   selectTab(tabId: EditorTabId): void {
-    this.activeTab.set(tabId);
+    this.editorTabs.select(tabId);
+  }
+
+  /** Botão "Minha stack de IA" do topo. */
+  openIaTab(): void {
+    this.editorTabs.openAndFocus('ia');
   }
 
   /**

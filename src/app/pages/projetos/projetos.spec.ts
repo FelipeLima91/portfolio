@@ -21,10 +21,11 @@ describe('ProjetosComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  it('should render all project cards including ASSP', () => {
+  it('should render all project cards including ASSP and the Playwright audit', () => {
     const compiled = fixture.nativeElement as HTMLElement;
     const cards = compiled.querySelectorAll('.project-card');
-    expect(cards.length).toBe(3);
+    expect(cards.length).toBe(4);
     expect(compiled.textContent).toContain('ASSP');
+    expect(compiled.textContent).toContain('Auditoria de teclado com Playwright');
   });
 });

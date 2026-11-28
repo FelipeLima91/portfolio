@@ -12,7 +12,7 @@
   background: var(--bg-editor);
   border-radius: var(--radius-lg);
   border: 1px solid var(--border-editor);
-  box-shadow: var(--shadow-lg);
+  box-shadow: var(--editor-glow, 0 0 #0000), var(--shadow-lg);
   overflow: hidden;
   color: #e6e8ec;
   font-family: var(--font-mono);
@@ -257,6 +257,9 @@
   color: #15171c;
   &:hover { background: #eeaa8b; transform: translateY(-2px); }
 }
+
+button.hero-btn { font-family: inherit; cursor: pointer; }
+.hero-btn-ia .pi { color: #e5c07b; }
 
 .hero-btn-ghost {
   background: hsla(0, 0%, 100%, 0.06);

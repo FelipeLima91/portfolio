@@ -13,6 +13,9 @@ import { ProjetosComponent } from './pages/projetos/projetos';
 import { ArtigosComponent } from './pages/artigos/artigos';
 import { ContatoComponent } from './pages/contato/contato';
 import { ResumoComponent } from './pages/resumo/resumo';
+import { CommandPaletteComponent } from './components/command-palette/command-palette';
+import { CommandPaletteService } from './components/command-palette/command-palette.service';
+import { EditorTabsService } from './services/editor-tabs.service';
 import { ThemeService } from './services/theme.service';
 
 export type SectionId = 'resumo' | 'curriculo' | 'projetos' | 'artigos' | 'contato';
@@ -31,6 +34,7 @@ export interface NavItem {
     ArtigosComponent,
     ContatoComponent,
     ResumoComponent,
+    CommandPaletteComponent,
   ],
   templateUrl: './app.html',
   styleUrl: './app.scss',
@@ -46,6 +50,8 @@ export interface NavItem {
 export class App implements AfterViewInit, OnInit {
   private readonly destroyRef = inject(DestroyRef);
   readonly themeService = inject(ThemeService);
+  private readonly editorTabs = inject(EditorTabsService);
+  readonly palette = inject(CommandPaletteService);
 
   readonly navItems: NavItem[] = [
     { id: 'curriculo', label: 'Currículo', index: '01' },
@@ -65,11 +71,19 @@ export class App implements AfterViewInit, OnInit {
   onEscapeKey(): void {
     if (this.menuOpen()) {
       this.closeMenu();
+      // Devolve o foco ao botão que abriu o menu, para o teclado não "se perder".
+      document.querySelector<HTMLButtonElement>('.hamburger')?.focus();
     }
   }
 
   toggleMenu(): void {
     this.menuOpen.update((open) => !open);
+
+    if (this.menuOpen()) {
+      // Os links vêm antes do botão no HTML; levamos o foco para o primeiro link.
+      // setTimeout espera o Angular aplicar a classe "open" (que torna o menu visível).
+      setTimeout(() => document.querySelector<HTMLElement>('#primary-navigation a')?.focus());
+    }
   }
 
   closeMenu(): void {
@@ -90,6 +104,12 @@ export class App implements AfterViewInit, OnInit {
     if (targetElement) {
       targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
+  }
+
+  /** Link "IA" do menu: volta ao topo e abre a aba ia-stack.md do editor. */
+  openIaTab(event: Event): void {
+    this.scrollToSection('resumo', event);
+    this.editorTabs.openAndFocus('ia');
   }
 
   scrollToTop(event: Event): void {
