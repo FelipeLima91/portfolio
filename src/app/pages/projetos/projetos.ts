@@ -37,5 +37,14 @@ export class ProjetosComponent {
       tags: ['React', 'Vite', 'AWS'],
       link: 'https://felipelima91.github.io/plan-study-aws/',
     },
+    {
+      image: 'image/assp.png',
+      category: 'Impacto Social · Coletivo & Voluntário',
+      title: 'ASSP - Associação dos Surdos de SP',
+      description:
+        'Contribuição coletiva e voluntária para a plataforma institucional da Associação dos Surdos de São Paulo, promovendo inclusão, cultura surda e direitos da comunidade.',
+      tags: ['Angular', 'Firebase', 'Administração'],
+      link: 'https://www.assp.org.br/',
+    },
   ];
 }

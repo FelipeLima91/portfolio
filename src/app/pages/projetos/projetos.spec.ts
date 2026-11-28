@@ -20,4 +20,11 @@ describe('ProjetosComponent', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('should render all project cards including ASSP', () => {
+    const compiled = fixture.nativeElement as HTMLElement;
+    const cards = compiled.querySelectorAll('.project-card');
+    expect(cards.length).toBe(3);
+    expect(compiled.textContent).toContain('ASSP');
+  });
 });
