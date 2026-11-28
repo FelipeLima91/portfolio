@@ -25,4 +25,11 @@ describe('IaPanelComponent', () => {
     blocks.forEach((block) => expect(block.getAttribute('aria-label')).toBeTruthy());
     expect(blocks.length).toBeGreaterThan(0);
   });
+
+  it('should render the Claude Code CLI style wordmarks', () => {
+    const labels = Array.from(
+      (fixture.nativeElement as HTMLElement).querySelectorAll('.wordmark-art'),
+    ).map((el) => el.getAttribute('aria-label'));
+    expect(labels).toEqual(['CLAUDE CODE', 'DEVIN', 'ANTIGRAVITY']);
+  });
 });

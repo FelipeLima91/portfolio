@@ -1,5 +1,5 @@
 import { BOX_WIDTH, boxBottom, boxRow, boxTop, lineLength, renderSection, seg, wrapText } from './ascii-art';
-import { IA_SECTIONS } from './ia-stack.data';
+import { IA_INPUT, IA_SECTIONS, IA_WELCOME } from './ia-stack.data';
 
 describe('ascii-art', () => {
   it('wrapText quebra o texto sem cortar palavras', () => {
@@ -23,5 +23,9 @@ describe('ascii-art', () => {
       const lines = renderSection(section);
       lines.forEach((line) => expect(lineLength(line)).toBe(BOX_WIDTH));
     }
+  });
+
+  it('caixa de boas-vindas e campo de input também ficam alinhados', () => {
+    [...IA_WELCOME, ...IA_INPUT].forEach((line) => expect(lineLength(line)).toBe(BOX_WIDTH));
   });
 });

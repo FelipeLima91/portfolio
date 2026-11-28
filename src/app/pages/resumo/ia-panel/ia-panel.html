@@ -1,10 +1,36 @@
-<div class="ia-panel">
-  <div class="ascii-block ascii-banner" role="img" aria-label="IA: agentes de IA, MCP, automação e testes">
-    @for (line of banner; track $index) {
+<div class="ia-panel" [style.--wordmark-cols]="wordmarkColumns">
+  <!-- 1. Caixa de boas-vindas -->
+  <div class="ascii-block" role="img" aria-label="Bem-vindo ao ia-stack do Felipe">
+    @for (line of welcome; track $index) {
       <div class="ascii-line">@for (part of line; track $index) {<span [class]="'tone-' + part.tone">{{ part.text }}</span>}</div>
     }
   </div>
 
+  <!-- 2. Letreiros grandes das ferramentas -->
+  <div class="wordmarks">
+    @for (wordmark of wordmarks; track wordmark.id) {
+      <figure class="wordmark" [class]="'wordmark-' + wordmark.id">
+        <div class="wordmark-art" role="img" [attr.aria-label]="wordmark.word">
+          @for (row of wordmark.rows; track $index) {
+            <div class="wordmark-row">@for (run of row; track $index) {<span [class]="run.kind">{{ run.text }}</span>}</div>
+          }
+        </div>
+        <figcaption class="wordmark-caption">
+          <span class="tone-muted">by </span><span class="tone-default">{{ wordmark.company }}</span>
+          <span class="tone-muted"> · {{ wordmark.tagline }}</span>
+        </figcaption>
+      </figure>
+    }
+  </div>
+
+  <!-- 3. Dicas -->
+  <div class="ascii-block">
+    @for (line of tips; track $index) {
+      <div class="ascii-line">@for (part of line; track $index) {<span [class]="'tone-' + part.tone">{{ part.text }}</span>}</div>
+    }
+  </div>
+
+  <!-- 4. Caixas de conteúdo -->
   <div class="ascii-grid">
     @for (block of blocks; track block.id) {
       <div class="ascii-block" role="img" [attr.aria-label]="block.label">
@@ -15,9 +41,16 @@
     }
   </div>
 
-  <div class="ascii-block ascii-footer" role="img" aria-label="Fluxo: issue, agente com MCP, testes, pull request e review">
+  <!-- 5. Fluxo + campo de input -->
+  <div class="ascii-block" role="img" aria-label="Fluxo: issue, agente com MCP, testes, pull request e review">
     <div class="ascii-line"><span class="tone-comment"># fluxo de trabalho</span></div>
     <div class="ascii-line">@for (part of pipeline; track $index) {<span [class]="'tone-' + part.tone">{{ part.text }}</span>}</div>
-    <div class="ascii-line"><span class="tone-muted">$ </span><span class="cursor" aria-hidden="true"></span></div>
+  </div>
+
+  <div class="ascii-block" aria-hidden="true">
+    @for (line of input; track $index) {
+      <div class="ascii-line">@for (part of line; track $index) {<span [class]="'tone-' + part.tone">{{ part.text }}</span>}</div>
+    }
+    <div class="ascii-line"><span class="tone-muted">  ? para atalhos</span></div>
   </div>
 </div>

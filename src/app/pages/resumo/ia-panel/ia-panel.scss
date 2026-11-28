@@ -7,13 +7,16 @@
   display: flex;
   flex-direction: column;
   gap: 1.75rem;
+  /* Permite medir a largura do painel com a unidade "cqi" (container query). */
+  container-type: inline-size;
   /* Se a tela for estreita demais, rola só o painel — nunca a página inteira. */
   overflow-x: auto;
   font-size: clamp(0.55rem, 2.65vw, 0.85rem);
   line-height: 1.5;
 }
 
-.ascii-block {
+.ascii-block,
+.wordmark-art {
   width: max-content;
   /* Fira Code tem ligaduras (ex: "->" vira uma seta). Desligamos para manter o ASCII puro. */
   font-variant-ligatures: none;
@@ -38,7 +41,68 @@
   }
 }
 
-/* Paleta igual à do editor do resumo (sempre escura, nos dois temas). */
+/* ---------- Letreiros (ANSI Shadow) ---------- */
+
+.wordmarks {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.wordmark {
+  margin: 0;
+}
+
+.wordmark-art {
+  /*
+   * Tamanho da letra = largura do painel ÷ colunas do maior letreiro.
+   * 0.62 é a largura aproximada de um caractere da Fira Code (em "em").
+   * Assim o letreiro sempre cabe, e no desktop fica limitado a 0.95rem.
+   */
+  font-size: min(0.95rem, calc(100cqi / (var(--wordmark-cols) * 0.62)));
+  line-height: 1.08;
+}
+
+.wordmark-row {
+  white-space: pre;
+}
+
+/*
+ * O navegador deixa "frestas" finas entre caracteres █ vizinhos.
+ * Uma sombra da mesma cor, deslocada um pouquinho, preenche essas frestas.
+ */
+.fill {
+  text-shadow: 0.06em 0 currentColor, 0 0.06em currentColor;
+}
+
+.wordmark-caption {
+  margin-top: 0.5rem;
+  font-size: 0.95em;
+}
+
+.wordmark-claude {
+  .fill { color: #d97757; }
+  .shadow { color: hsla(15, 63%, 60%, 0.5); }
+}
+
+.wordmark-devin {
+  .fill { color: #6cd4c6; }
+  .shadow { color: hsla(172, 55%, 63%, 0.45); }
+}
+
+/* Antigravity: degradê aplicado no texto (background-clip: text). */
+.wordmark-antigravity .wordmark-art {
+  background: linear-gradient(90deg, #4285f4 0%, #9b72cb 35%, #ea4335 60%, #fbbc05 80%, #34a853 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+
+  /* Com o texto transparente, a sombra não funciona; o contorno fecha as frestas. */
+  .fill { text-shadow: none; -webkit-text-stroke: 0.06em transparent; }
+}
+
+/* ---------- Cores (sempre escuras, como o editor) ---------- */
+
 .tone-default { color: #d4d7dd; }
 .tone-muted { color: #5a6270; }
 .tone-accent { color: #e59876; }
@@ -47,19 +111,23 @@
 .tone-comment { color: #7eb77f; }
 .tone-ok { color: #e5c07b; }
 
-.cursor {
+/* O ✻ pode vir de outra fonte; travamos em 1 coluna para não desalinhar a borda. */
+.tone-spark {
   display: inline-block;
-  width: 0.6em;
-  height: 1.1em;
-  vertical-align: text-bottom;
+  width: 1ch;
+  text-align: center;
+  color: #d97757;
+}
+
+.tone-cursor {
   background: #e6e8ec;
   animation: blink-caret 1s step-end infinite;
 }
 
 @keyframes blink-caret {
-  50% { opacity: 0; }
+  50% { background: transparent; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cursor { animation: none; }
+  .tone-cursor { animation: none; }
 }

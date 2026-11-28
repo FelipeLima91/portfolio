@@ -1,6 +1,15 @@
 import { Component } from '@angular/core';
 import { AsciiLine, renderSection } from './ascii-art';
-import { IA_BANNER, IA_PIPELINE, IA_SECTIONS } from './ia-stack.data';
+import { BlockRun, renderBlockText, splitRuns } from './block-font';
+import {
+  IA_INPUT,
+  IA_PIPELINE,
+  IA_SECTIONS,
+  IA_TIPS,
+  IA_WELCOME,
+  IA_WORDMARKS,
+  IaWordmark,
+} from './ia-stack.data';
 
 /** Uma caixa já desenhada, pronta para o template. */
 interface RenderedBlock {
@@ -10,11 +19,17 @@ interface RenderedBlock {
   lines: AsciiLine[];
 }
 
+/** Um letreiro grande já convertido em linhas de blocos. */
+interface RenderedWordmark extends IaWordmark {
+  rows: BlockRun[][];
+  columns: number;
+}
+
 /**
- * Painel da aba "ia-stack.md": mostra as ferramentas de IA em arte ASCII.
+ * Painel da aba "ia-stack.md", no padrão visual da tela inicial do Claude Code CLI.
  *
- * As linhas são calculadas uma única vez (campos `readonly`), já que o
- * conteúdo é estático — não há necessidade de signals ou recálculo.
+ * Todo o conteúdo é estático, então as linhas são calculadas uma única vez
+ * (campos `readonly`) — não há necessidade de signals ou recálculo.
  */
 @Component({
   selector: 'app-ia-panel',
@@ -23,8 +38,21 @@ interface RenderedBlock {
   styleUrl: './ia-panel.scss',
 })
 export class IaPanelComponent {
-  readonly banner: AsciiLine[] = IA_BANNER;
+  readonly welcome: AsciiLine[] = IA_WELCOME;
+  readonly tips: AsciiLine[] = IA_TIPS;
   readonly pipeline: AsciiLine = IA_PIPELINE;
+  readonly input: AsciiLine[] = IA_INPUT;
+
+  readonly wordmarks: RenderedWordmark[] = IA_WORDMARKS.map((wordmark) => {
+    const rows = renderBlockText(wordmark.word);
+    return { ...wordmark, rows: rows.map(splitRuns), columns: rows[0].length };
+  });
+
+  /**
+   * Largura (em colunas) do maior letreiro. O CSS usa esse valor para que
+   * todos os letreiros tenham o mesmo tamanho de letra e caibam na tela.
+   */
+  readonly wordmarkColumns: number = Math.max(...this.wordmarks.map((w) => w.columns));
 
   readonly blocks: RenderedBlock[] = IA_SECTIONS.map((section) => ({
     id: section.id,

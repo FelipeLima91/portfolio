@@ -1,18 +1,60 @@
-import { AsciiLine, AsciiSection, seg } from './ascii-art';
+import { AsciiLine, AsciiSection, box, seg } from './ascii-art';
 
 /**
- * Conteúdo da aba "ia-stack.md".
+ * Conteúdo da aba "ia-stack.md", inspirado na tela inicial do Claude Code CLI:
+ * caixa de boas-vindas, letreiros grandes, dicas, conteúdo e o campo de input.
  * Para adicionar uma ferramenta nova basta incluir um item aqui:
- * as caixas ASCII se ajustam sozinhas.
+ * as caixas se ajustam sozinhas.
  */
 
-/** Letreiro "IA" (fonte figlet "standard") com um "prompt" ao lado. */
-export const IA_BANNER: AsciiLine[] = [
-  [seg(' ___    _    ', 'accent'), seg('   $ ', 'muted'), seg('felipe --ia', 'keyword')],
-  [seg('|_ _|  / \\   ', 'accent')],
-  [seg(' | |  / _ \\  ', 'accent'), seg('   agentes de IA + MCP', 'string')],
-  [seg(' | | / ___ \\ ', 'accent'), seg('   automação de ponta a ponta', 'string')],
-  [seg('|___/_/   \\_\\', 'accent'), seg('   entregas validadas por testes', 'string')],
+/** Caixa de boas-vindas, no padrão "✻ Welcome to Claude Code!". */
+export const IA_WELCOME: AsciiLine[] = box([
+  [seg('✻', 'spark'), seg(' Bem-vindo ao '), seg('ia-stack', 'accent'), seg(' do Felipe!')],
+  [],
+  [seg('  /help', 'keyword'), seg(' para ajuda, ', 'muted'), seg('/stack', 'keyword'), seg(' para ver', 'muted')],
+  [seg('  as ferramentas que eu uso no dia a dia', 'muted')],
+  [],
+  [seg('  cwd: ', 'muted'), seg('~/felipe/ia-stack', 'string')],
+]);
+
+/** Ferramentas exibidas em letreiros grandes (fonte ANSI Shadow). */
+export interface IaWordmark {
+  id: 'claude' | 'devin' | 'antigravity';
+  /** Texto do letreiro — só letras existentes em `block-font.ts`. */
+  word: string;
+  company: string;
+  tagline: string;
+}
+
+export const IA_WORDMARKS: IaWordmark[] = [
+  {
+    id: 'claude',
+    word: 'CLAUDE CODE',
+    company: 'Anthropic',
+    tagline: 'agente de código no terminal e na nuvem',
+  },
+  {
+    id: 'devin',
+    word: 'DEVIN',
+    company: 'Cognition',
+    tagline: 'engenheiro de software autônomo',
+  },
+  {
+    id: 'antigravity',
+    word: 'ANTIGRAVITY',
+    company: 'Google',
+    tagline: 'IDE agent-first com agentes em paralelo',
+  },
+];
+
+/** Bloco de dicas, no padrão "Tips for getting started" do Claude Code. */
+export const IA_TIPS: AsciiLine[] = [
+  [seg(' Como eu trabalho com IA:', 'default')],
+  [],
+  [seg(' 1. ', 'muted'), seg('Conecto o agente ao contexto real via '), seg('MCP', 'keyword')],
+  [seg(' 2. ', 'muted'), seg('Automatizo o fluxo da '), seg('issue', 'keyword'), seg(' ao '), seg('PR', 'keyword')],
+  [seg(' 3. ', 'muted'), seg('Só entrego quando os '), seg('testes', 'ok'), seg(' passam')],
+  [seg(' 4. ', 'muted'), seg('Revisão humana sempre no final')],
 ];
 
 export const IA_SECTIONS: AsciiSection[] = [
@@ -105,7 +147,7 @@ export const IA_SECTIONS: AsciiSection[] = [
   },
 ];
 
-/** Linha final: o fluxo completo em uma frase. */
+/** O fluxo completo em uma linha. */
 export const IA_PIPELINE: AsciiLine = [
   seg('issue', 'keyword'),
   seg(' -> ', 'muted'),
@@ -119,3 +161,8 @@ export const IA_PIPELINE: AsciiLine = [
   seg(' -> ', 'muted'),
   seg('review', 'accent'),
 ];
+
+/** Campo de input do Claude Code, com cursor piscando e uma sugestão. */
+export const IA_INPUT: AsciiLine[] = box([
+  [seg('> ', 'default'), seg(' ', 'cursor'), seg('Tente "crie um servidor MCP"', 'muted')],
+]);

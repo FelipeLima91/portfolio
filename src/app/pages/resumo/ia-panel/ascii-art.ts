@@ -1,5 +1,6 @@
 /**
- * Utilitários para desenhar "caixas" em ASCII puro (+, -, |).
+ * Utilitários para desenhar "caixas" de terminal com bordas arredondadas
+ * (╭ ─ ╮ │ ╰ ╯), no mesmo padrão visual do Claude Code CLI.
  *
  * Por que gerar via código em vez de escrever a arte à mão no HTML?
  * - O alinhamento das bordas é calculado automaticamente (padding), então
@@ -10,7 +11,18 @@
  */
 
 /** Tons de cor disponíveis — mapeados para classes CSS no componente. */
-export type AsciiTone = 'default' | 'muted' | 'accent' | 'keyword' | 'string' | 'comment' | 'ok';
+export type AsciiTone =
+  | 'default'
+  | 'muted'
+  | 'accent'
+  | 'keyword'
+  | 'string'
+  | 'comment'
+  | 'ok'
+  /** Símbolo ✻ — ocupa exatamente 1 coluna via CSS, mesmo vindo de outra fonte. */
+  | 'spark'
+  /** Cursor piscando do campo de input. */
+  | 'cursor';
 
 /** Um trecho de texto com uma cor. */
 export interface AsciiSegment {
@@ -40,8 +52,8 @@ export interface AsciiSection {
 /** Largura total de cada caixa (em caracteres), incluindo as bordas. */
 export const BOX_WIDTH = 50;
 
-/** Espaço útil dentro da caixa: largura menos "| " e " |". */
-const INNER_WIDTH = BOX_WIDTH - 4;
+/** Espaço útil dentro da caixa: largura menos "│ " e " │". */
+export const INNER_WIDTH = BOX_WIDTH - 4;
 
 export function seg(text: string, tone: AsciiTone = 'default'): AsciiSegment {
   return { text, tone };
@@ -80,30 +92,37 @@ export function wrapText(text: string, maxLength: number): string[] {
   return lines;
 }
 
-/** `+-- [ titulo ] -------------+` */
-export function boxTop(title: string): AsciiLine {
-  const label = `[ ${title} ]`;
-  const prefix = '+-- ';
-  const fill = BOX_WIDTH - prefix.length - label.length - 2;
+/** `╭─── titulo ────────╮` (sem título: `╭──────────╮`). */
+export function boxTop(title?: string): AsciiLine {
+  if (!title) {
+    return [seg(`╭${'─'.repeat(BOX_WIDTH - 2)}╮`, 'muted')];
+  }
+  const prefix = '╭─── ';
+  const fill = BOX_WIDTH - prefix.length - title.length - 2;
   return [
     seg(prefix, 'muted'),
-    seg(label, 'accent'),
-    seg(` ${'-'.repeat(Math.max(0, fill))}+`, 'muted'),
+    seg(title, 'accent'),
+    seg(` ${'─'.repeat(Math.max(0, fill))}╮`, 'muted'),
   ];
 }
 
-/** `+------------------------------+` */
+/** `╰──────────────────────────────╯` */
 export function boxBottom(): AsciiLine {
-  return [seg(`+${'-'.repeat(BOX_WIDTH - 2)}+`, 'muted')];
+  return [seg(`╰${'─'.repeat(BOX_WIDTH - 2)}╯`, 'muted')];
 }
 
-/** `| conteúdo                      |` — completa com espaços até a borda. */
+/** `│ conteúdo                      │` — completa com espaços até a borda. */
 export function boxRow(content: AsciiLine = []): AsciiLine {
   const padding = INNER_WIDTH - lineLength(content);
   if (padding < 0) {
     throw new Error(`Conteúdo maior que a caixa (${lineLength(content)}/${INNER_WIDTH}).`);
   }
-  return [seg('| ', 'muted'), ...content, seg(`${' '.repeat(padding)} |`, 'muted')];
+  return [seg('│ ', 'muted'), ...content, seg(`${' '.repeat(padding)} │`, 'muted')];
+}
+
+/** Atalho: uma caixa completa (topo, linhas e base) a partir do conteúdo. */
+export function box(rows: AsciiLine[], title?: string): AsciiLine[] {
+  return [boxTop(title), ...rows.map((row) => boxRow(row)), boxBottom()];
 }
 
 /** Desenha um item: nome + selo à direita, descrição quebrada e tags. */
@@ -131,7 +150,7 @@ export function renderItem(item: AsciiItem): AsciiLine[] {
 
 /** Desenha uma caixa completa, com uma linha em branco entre os itens. */
 export function renderSection(section: AsciiSection): AsciiLine[] {
-  const lines: AsciiLine[] = [boxTop(section.title), boxRow()];
+  const lines: AsciiLine[] = [boxTop(section.title)];
 
   section.items.forEach((item, index) => {
     lines.push(...renderItem(item));
@@ -140,6 +159,6 @@ export function renderSection(section: AsciiSection): AsciiLine[] {
     }
   });
 
-  lines.push(boxRow(), boxBottom());
+  lines.push(boxBottom());
   return lines;
 }
