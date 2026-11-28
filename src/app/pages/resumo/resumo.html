@@ -37,12 +37,18 @@
       </div>
     </div>
 
+    <!--
+      As duas abas ficam empilhadas na mesma célula do grid. A aba felipe-lima.ts
+      define a altura da janela; a ia-stack.md ocupa a mesma altura e rola por dentro,
+      como um arquivo longo no VS Code.
+    -->
+    <div class="editor-panels">
     <div
       class="editor-body"
       role="tabpanel"
       id="panel-resumo"
       aria-labelledby="tab-resumo"
-      [hidden]="activeTab() !== 'resumo'"
+      [class.is-inactive]="activeTab() !== 'resumo'"
     >
       <div class="line-gutter" aria-hidden="true">
         @for (line of lineNumbers; track line) {
@@ -113,9 +119,11 @@
       role="tabpanel"
       id="panel-ia"
       aria-labelledby="tab-ia"
-      [hidden]="activeTab() !== 'ia'"
+      tabindex="0"
+      [class.is-inactive]="activeTab() !== 'ia'"
     >
       <app-ia-panel></app-ia-panel>
+    </div>
     </div>
 
     <div class="editor-statusbar" aria-hidden="true">
@@ -129,7 +137,7 @@
           <span class="status-item status-hide-sm">AWS · Datadog · Splunk</span>
         } @else {
           <span class="status-item">IA · SDD · MCP · Testes</span>
-          <span class="status-item status-hide-sm">Claude Code · Devin · Antigravity</span>
+          <span class="status-item status-hide-sm">Claude Code · Copilot · Devin · Antigravity</span>
         }
       </div>
       <div class="status-right">

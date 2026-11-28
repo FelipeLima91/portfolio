@@ -34,8 +34,8 @@ describe('ResumoComponent', () => {
 
     expect(component.activeTab()).toBe('ia');
     expect(iaTab?.getAttribute('aria-selected')).toBe('true');
-    expect(compiled.querySelector<HTMLElement>('#panel-ia')?.hidden).toBe(false);
-    expect(compiled.querySelector<HTMLElement>('#panel-resumo')?.hidden).toBe(true);
+    expect(compiled.querySelector('#panel-ia')?.classList).not.toContain('is-inactive');
+    expect(compiled.querySelector('#panel-resumo')?.classList).toContain('is-inactive');
   });
 
   it('should move between tabs with the arrow keys', () => {

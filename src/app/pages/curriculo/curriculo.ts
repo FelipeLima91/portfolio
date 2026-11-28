@@ -52,6 +52,7 @@ export class CurriculoComponent {
       category: 'IA & Automação',
       items: [
         'Claude Code',
+        'GitHub Copilot',
         'Devin',
         'Antigravity',
         'MCP',
