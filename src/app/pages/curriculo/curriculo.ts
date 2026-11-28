@@ -49,8 +49,26 @@ export class CurriculoComponent {
       items: ['AWS S3', 'EC2', 'Lambda', 'CloudWatch', 'Datadog', 'Splunk'],
     },
     {
+      category: 'IA & Automação',
+      items: [
+        'Claude Code',
+        'Devin',
+        'Antigravity',
+        'MCP',
+        'SDD',
+        'Harness Engineering',
+        'Playwright',
+      ],
+    },
+    {
       category: 'Engenharia & Produto',
-      items: ['Acessibilidade Web', 'Segurança', 'Gerenciamento de Projetos', 'Supabase'],
+      items: [
+        'System Design Front-end',
+        'Acessibilidade Web',
+        'Segurança',
+        'Gerenciamento de Projetos',
+        'Supabase',
+      ],
     },
   ];
 }
