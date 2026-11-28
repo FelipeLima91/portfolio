@@ -8,7 +8,7 @@ function fakeActions(): PaletteActions & { calls: string[] } {
     goToSection: (id) => calls.push(`section:${id}`),
     goToElement: (id) => calls.push(`element:${id}`),
     openIaTab: (block) => calls.push(`ia:${block ?? ''}`),
-    openArticle: () => calls.push('article'),
+    openArticle: (id) => calls.push(`article:${id}`),
     toggleTheme: () => calls.push('theme'),
     copyEmail: () => calls.push('email'),
     openUrl: (url) => calls.push(`url:${url}`),
@@ -37,5 +37,12 @@ describe('buildCommands', () => {
     commands.find((c) => c.label === 'ASSP - Associação dos Surdos de SP')?.run();
     commands.find((c) => c.label === 'ia-stack.md › SDD + harness')?.run();
     expect(actions.calls).toEqual(['section:projetos', 'element:projeto-assp-associacao-dos-surdos-de-sp', 'ia:sdd-harness']);
+  });
+
+  it('busca "instalar" encontra o tutorial do Playwright', () => {
+    const labels = buildCommands(fakeActions())
+      .filter((command) => scoreMatch('instale playwright', command.label, command.keywords) > 0)
+      .map((command) => command.label);
+    expect(labels).toContain('Playwright do zero: instale e peça para a IA criar seus testes');
   });
 });

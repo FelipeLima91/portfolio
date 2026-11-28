@@ -2,16 +2,17 @@ import { Component, ElementRef, signal, viewChild } from '@angular/core';
 import { RevealOnScrollDirective } from '../../directives/reveal-on-scroll.directive';
 import {
   ArticleFigure,
-  FEATURED_ARTICLE,
+  PUBLISHED_ARTICLES,
   PublishedArticle,
   UPCOMING_TOPICS,
   UpcomingTopic,
 } from './artigos.data';
+import { ArticleBodyComponent } from './article-body/article-body';
 
 @Component({
   selector: 'app-artigos',
   standalone: true,
-  imports: [RevealOnScrollDirective],
+  imports: [RevealOnScrollDirective, ArticleBodyComponent],
   templateUrl: './artigos.html',
   styleUrl: './artigos.scss',
 })
@@ -20,8 +21,8 @@ export class ArtigosComponent {
   // desenhar a tela. No empacotamento dos testes (Vitest), este arquivo de dados é
   // compartilhado com a paleta de comandos e podia ainda não estar inicializado
   // quando o componente era criado.
-  get featured(): PublishedArticle {
-    return FEATURED_ARTICLE;
+  get articles(): PublishedArticle[] {
+    return PUBLISHED_ARTICLES;
   }
 
   get upcomingTopics(): UpcomingTopic[] {

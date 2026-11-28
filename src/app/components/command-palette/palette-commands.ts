@@ -1,4 +1,4 @@
-import { FEATURED_ARTICLE } from '../../pages/artigos/artigos.data';
+import { PUBLISHED_ARTICLES } from '../../pages/artigos/artigos.data';
 import { SOCIAL_LINKS } from '../../pages/contato/contato.data';
 import { SKILL_GROUPS } from '../../pages/curriculo/curriculo.data';
 import { PROJECTS, projectAnchorId } from '../../pages/projetos/projetos.data';
@@ -26,7 +26,7 @@ export interface PaletteActions {
   goToSection(sectionId: string): void;
   goToElement(elementId: string): void;
   openIaTab(blockId?: string): void;
-  openArticle(): void;
+  openArticle(articleId: string): void;
   toggleTheme(): void;
   copyEmail(): void;
   openUrl(url: string): void;
@@ -112,17 +112,15 @@ export function buildCommands(actions: PaletteActions): PaletteCommand[] {
     run: () => actions.goToElement(projectAnchorId(project.title)),
   }));
 
-  const articles: PaletteCommand[] = [
-    {
-      id: 'artigo-destaque',
-      group: 'Artigos',
-      label: FEATURED_ARTICLE.title,
-      hint: FEATURED_ARTICLE.readingTime,
-      icon: 'pi-file',
-      keywords: [FEATURED_ARTICLE.topic, FEATURED_ARTICLE.summary, ...FEATURED_ARTICLE.sections.map((s) => s.heading)],
-      run: () => actions.openArticle(),
-    },
-  ];
+  const articles: PaletteCommand[] = PUBLISHED_ARTICLES.map((article) => ({
+    id: `artigo-${article.id}`,
+    group: 'Artigos',
+    label: article.title,
+    hint: article.readingTime,
+    icon: 'pi-file',
+    keywords: [article.topic, article.summary, ...article.sections.map((section) => section.heading)],
+    run: () => actions.openArticle(article.id),
+  }));
 
   const skills: PaletteCommand[] = SKILL_GROUPS.flatMap((group) =>
     group.items.map((skill) => ({

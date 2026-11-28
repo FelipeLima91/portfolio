@@ -234,11 +234,12 @@ export class CommandPaletteComponent implements PaletteActions {
     });
   }
 
-  openArticle(): void {
-    const details = document.querySelector<HTMLDetailsElement>('#artigos details');
+  openArticle(articleId: string): void {
+    const article = document.getElementById(`artigo-${articleId}`);
+    const details = article?.querySelector('details');
     if (details) details.open = true;
-    this.goToElement('artigos');
-    document.querySelector<HTMLElement>('#artigos summary')?.focus({ preventScroll: true });
+    article?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    article?.querySelector<HTMLElement>('summary')?.focus({ preventScroll: true });
   }
 
   toggleTheme(): void {
