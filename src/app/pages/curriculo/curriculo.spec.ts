@@ -20,4 +20,11 @@ describe('CurriculoComponent', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('should list the AI skills group', () => {
+    const text = (fixture.nativeElement as HTMLElement).textContent ?? '';
+    expect(text).toContain('IA & Automação');
+    expect(text).toContain('Claude Code');
+    expect(text).toContain('MCP');
+  });
 });

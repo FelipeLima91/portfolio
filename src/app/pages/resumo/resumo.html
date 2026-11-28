@@ -37,13 +37,20 @@
       </div>
     </div>
 
+    <!--
+      As duas abas ficam empilhadas na mesma célula do grid. A aba felipe-lima.ts
+      define a altura da janela; a ia-stack.md ocupa a mesma altura e rola por dentro,
+      como um arquivo longo no VS Code.
+    -->
+    <div class="editor-panels">
     <div
       class="editor-body"
       role="tabpanel"
       id="panel-resumo"
       aria-labelledby="tab-resumo"
-      [hidden]="activeTab() !== 'resumo'"
+      [class.is-inactive]="activeTab() !== 'resumo'"
     >
+      <div class="code-block">
       <div class="line-gutter" aria-hidden="true">
         @for (line of lineNumbers; track line) {
           <span>{{ line }}</span>
@@ -74,9 +81,9 @@
         </h1>
 
         <p class="description-text">
-          que transforma requisitos de negócio em System Design e aplicações web acessíveis, seguras
-          e observáveis com Angular, TypeScript e AWS, e usa SDD, agentes de IA, MCP e harness
-          engineering para entregar rápido e com segurança, sempre validado por testes.
+          que transforma requisitos de negócio em aplicações web acessíveis, seguras e observáveis
+          com Angular, TypeScript e AWS, e usa IA como parte da engenharia: do System Design e da
+          spec até o PR validado por testes.
         </p>
 
         <div class="hero-actions">
@@ -106,6 +113,7 @@
           </a>
         </div>
       </div>
+      </div>
     </div>
 
     <div
@@ -113,9 +121,11 @@
       role="tabpanel"
       id="panel-ia"
       aria-labelledby="tab-ia"
-      [hidden]="activeTab() !== 'ia'"
+      tabindex="0"
+      [class.is-inactive]="activeTab() !== 'ia'"
     >
       <app-ia-panel></app-ia-panel>
+    </div>
     </div>
 
     <div class="editor-statusbar" aria-hidden="true">
@@ -129,7 +139,7 @@
           <span class="status-item status-hide-sm">AWS · Datadog · Splunk</span>
         } @else {
           <span class="status-item">IA · SDD · MCP · Testes</span>
-          <span class="status-item status-hide-sm">Claude Code · Devin · Antigravity</span>
+          <span class="status-item status-hide-sm">Claude Code · Copilot · Devin · Antigravity</span>
         }
       </div>
       <div class="status-right">

@@ -19,7 +19,7 @@ export const IA_WELCOME: AsciiLine[] = box([
 
 /** Ferramentas exibidas em letreiros grandes (fonte ANSI Shadow). */
 export interface IaWordmark {
-  id: 'claude' | 'devin' | 'antigravity';
+  id: 'claude' | 'copilot' | 'devin' | 'antigravity';
   /** Texto do letreiro — só letras existentes em `block-font.ts`. */
   word: string;
   company: string;
@@ -32,6 +32,12 @@ export const IA_WORDMARKS: IaWordmark[] = [
     word: 'CLAUDE CODE',
     company: 'Anthropic',
     tagline: 'agente de código no terminal e na nuvem',
+  },
+  {
+    id: 'copilot',
+    word: 'COPILOT',
+    company: 'GitHub',
+    tagline: 'do autocomplete ao agent mode e coding agent',
   },
   {
     id: 'devin',
@@ -69,6 +75,13 @@ export const IA_SECTIONS: AsciiSection[] = [
         description:
           'Agente no terminal e na nuvem: lê o repositório, planeja, edita, roda os testes e abre o PR.',
         tags: ['skills', 'hooks', 'subagentes', 'code-review'],
+      },
+      {
+        name: 'GitHub Copilot',
+        badge: 'domino',
+        description:
+          'Do autocomplete ao agent mode no VS Code e ao coding agent: implementa issues, abre PRs e faz code review.',
+        tags: ['vscode', 'agent-mode', 'coding-agent', 'code-review'],
       },
       {
         name: 'Devin',

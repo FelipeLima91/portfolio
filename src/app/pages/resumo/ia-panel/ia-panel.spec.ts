@@ -15,7 +15,7 @@ describe('IaPanelComponent', () => {
 
   it('should list the AI tools in the ASCII art', () => {
     const text = (fixture.nativeElement as HTMLElement).textContent ?? '';
-    for (const tool of ['Claude Code', 'Devin', 'Antigravity', 'MCP', 'Spec-Driven Development', 'Harness', 'System Design', 'ASSP', 'Regressão visual', 'ordem do Tab']) {
+    for (const tool of ['Claude Code', 'GitHub Copilot', 'Devin', 'Antigravity', 'MCP', 'Spec-Driven Development', 'Harness', 'System Design', 'ASSP', 'Regressão visual', 'ordem do Tab']) {
       expect(text).toContain(tool);
     }
   });
@@ -30,6 +30,6 @@ describe('IaPanelComponent', () => {
     const labels = Array.from(
       (fixture.nativeElement as HTMLElement).querySelectorAll('.wordmark-art'),
     ).map((el) => el.getAttribute('aria-label'));
-    expect(labels).toEqual(['CLAUDE CODE', 'DEVIN', 'ANTIGRAVITY']);
+    expect(labels).toEqual(['CLAUDE CODE', 'COPILOT', 'DEVIN', 'ANTIGRAVITY']);
   });
 });

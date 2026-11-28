@@ -57,9 +57,9 @@
   /*
    * Tamanho da letra = largura do painel ÷ colunas do maior letreiro.
    * 0.62 é a largura aproximada de um caractere da Fira Code (em "em").
-   * Assim o letreiro sempre cabe, e no desktop fica limitado a 0.95rem.
+   * Assim o letreiro sempre cabe, e no desktop fica limitado a 0.82rem.
    */
-  font-size: min(0.95rem, calc(100cqi / (var(--wordmark-cols) * 0.62)));
+  font-size: min(0.82rem, calc(100cqi / (var(--wordmark-cols) * 0.62)));
   line-height: 1.08;
 }
 
@@ -83,6 +83,11 @@
 .wordmark-claude {
   .fill { color: #d97757; }
   .shadow { color: hsla(15, 63%, 60%, 0.5); }
+}
+
+.wordmark-copilot {
+  .fill { color: #b392f0; }
+  .shadow { color: hsla(267, 77%, 76%, 0.45); }
 }
 
 .wordmark-devin {
