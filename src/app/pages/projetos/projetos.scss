@@ -9,6 +9,7 @@
 }
 
 .project-card {
+  scroll-margin-top: 96px; /* não fica escondido atrás do menu fixo ao rolar até ele */
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);

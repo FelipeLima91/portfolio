@@ -13,6 +13,8 @@ import { ProjetosComponent } from './pages/projetos/projetos';
 import { ArtigosComponent } from './pages/artigos/artigos';
 import { ContatoComponent } from './pages/contato/contato';
 import { ResumoComponent } from './pages/resumo/resumo';
+import { CommandPaletteComponent } from './components/command-palette/command-palette';
+import { CommandPaletteService } from './components/command-palette/command-palette.service';
 import { EditorTabsService } from './services/editor-tabs.service';
 import { ThemeService } from './services/theme.service';
 
@@ -32,6 +34,7 @@ export interface NavItem {
     ArtigosComponent,
     ContatoComponent,
     ResumoComponent,
+    CommandPaletteComponent,
   ],
   templateUrl: './app.html',
   styleUrl: './app.scss',
@@ -48,6 +51,7 @@ export class App implements AfterViewInit, OnInit {
   private readonly destroyRef = inject(DestroyRef);
   readonly themeService = inject(ThemeService);
   private readonly editorTabs = inject(EditorTabsService);
+  readonly palette = inject(CommandPaletteService);
 
   readonly navItems: NavItem[] = [
     { id: 'curriculo', label: 'Currículo', index: '01' },

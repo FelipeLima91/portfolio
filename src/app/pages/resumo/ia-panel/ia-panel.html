@@ -33,7 +33,7 @@
   <!-- 4. Caixas de conteúdo -->
   <div class="ascii-grid">
     @for (block of blocks; track block.id) {
-      <div class="ascii-block" role="img" [attr.aria-label]="block.label">
+      <div class="ascii-block" role="img" [id]="'ia-' + block.id" [attr.aria-label]="block.label">
         @for (line of block.lines; track $index) {
           <div class="ascii-line">@for (part of line; track $index) {<span [class]="'tone-' + part.tone">{{ part.text }}</span>}</div>
         }

@@ -51,6 +51,20 @@
 
         <button
           type="button"
+          class="search-trigger"
+          (click)="palette.open()"
+          aria-label="Buscar no site"
+          aria-haspopup="dialog"
+          aria-keyshortcuts="Control+K Meta+K"
+          [attr.title]="'Buscar (' + palette.shortcutLabel + ')'"
+        >
+          <i class="pi pi-search" aria-hidden="true"></i>
+          <span class="search-label">Buscar</span>
+          <kbd class="search-kbd">{{ palette.shortcutLabel }}</kbd>
+        </button>
+
+        <button
+          type="button"
           class="theme-toggle"
           (click)="themeService.toggleTheme()"
           [attr.aria-pressed]="themeService.isDark()"
@@ -121,4 +135,6 @@
       </a>
     </div>
   </footer>
+
+  <app-command-palette></app-command-palette>
 </div>

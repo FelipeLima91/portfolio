@@ -9,7 +9,7 @@
 
   <div class="projects-grid">
     @for (project of projects; track project.title) {
-      <article class="project-card">
+      <article class="project-card" [id]="anchorId(project.title)">
         <a
           [href]="project.link"
           target="_blank"

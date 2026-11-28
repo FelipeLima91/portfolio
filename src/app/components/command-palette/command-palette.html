@@ -1,0 +1,64 @@
+<dialog
+  #dialog
+  class="palette"
+  aria-label="Buscar no site"
+  (click)="onDialogClick($event)"
+  (close)="onDialogClose()"
+>
+  <div class="palette-box">
+    <div class="palette-search">
+      <i class="pi pi-search" aria-hidden="true"></i>
+      <input
+        #input
+        type="text"
+        role="combobox"
+        aria-autocomplete="list"
+        aria-controls="palette-results"
+        aria-expanded="true"
+        aria-label="Buscar seções, projetos, competências e ações"
+        [attr.aria-activedescendant]="activeOptionId()"
+        placeholder="Buscar no site… (ex: playwright, ASSP, MCP)"
+        autocomplete="off"
+        spellcheck="false"
+        [value]="query()"
+        (input)="onInput($any($event.target).value)"
+        (keydown)="onInputKeydown($event)"
+      />
+      <kbd>Esc</kbd>
+    </div>
+
+    <div id="palette-results" class="palette-results" role="listbox" aria-label="Resultados">
+      @for (group of groups(); track group.name) {
+        <div role="group" [attr.aria-labelledby]="'palette-group-' + $index">
+          <div class="palette-group" [id]="'palette-group-' + $index">{{ group.name }}</div>
+          @for (item of group.items; track item.command.id) {
+            <div
+              role="option"
+              class="palette-option"
+              [id]="'palette-option-' + item.command.id"
+              [class.active]="item.index === activeIndex()"
+              [attr.aria-selected]="item.index === activeIndex()"
+              (mousemove)="activeIndex.set(item.index)"
+              (click)="execute(item.command)"
+            >
+              <i class="pi" [class]="item.command.icon" aria-hidden="true"></i>
+              <span class="option-label">{{ item.command.label }}</span>
+              <span class="option-hint">{{ item.command.hint }}</span>
+            </div>
+          }
+        </div>
+      } @empty {
+        <p class="palette-empty">Nada encontrado para "{{ query() }}".</p>
+      }
+    </div>
+
+    <div class="palette-footer" aria-hidden="true">
+      <span><kbd>↑</kbd><kbd>↓</kbd> navegar</span>
+      <span><kbd>Enter</kbd> abrir</span>
+      <span><kbd>Esc</kbd> fechar</span>
+    </div>
+  </div>
+</dialog>
+
+<!-- Avisos curtos depois de uma ação; role="status" faz o leitor de tela anunciar. -->
+<div class="palette-toast" role="status" aria-live="polite" [class.visible]="toast()">{{ toast() }}</div>
