@@ -6,6 +6,10 @@ export interface Project {
   description: string;
   tags: string[];
   link: string;
+  /** Endereço curto exibido na "barra do navegador" do card. */
+  displayUrl: string;
+  /** Cor de destaque do projeto (brilho, borda e botão no hover). */
+  accent: string;
 }
 
 /** Gera um id estável para a âncora do card, ex: "FinFlow" -> "projeto-finflow". */
@@ -28,6 +32,8 @@ export const PROJECTS: Project[] = [
       'Gerenciador financeiro moderno, open-source e minimalista para controle de entradas, saídas e relatórios.',
     tags: ['Next.js', 'TailwindCSS', 'Supabase'],
     link: 'https://finflow-pink.vercel.app',
+    displayUrl: 'finflow-pink.vercel.app',
+    accent: '#10b981',
   },
   {
     image: 'image/plano-estudo-aws.webp',
@@ -37,15 +43,8 @@ export const PROJECTS: Project[] = [
       'Aplicação de acompanhamento de estudos para preparação aos exames AWS Certified Developer Associate e AWS AI Practitioner.',
     tags: ['React', 'Vite', 'AWS'],
     link: 'https://felipelima91.github.io/plan-study-aws/',
-  },
-  {
-    image: 'image/assp.webp',
-    category: 'Impacto Social · Coletivo & Voluntário',
-    title: 'ASSP - Associação dos Surdos de SP',
-    description:
-      'Contribuição coletiva e voluntária para a plataforma institucional da Associação dos Surdos de São Paulo, promovendo inclusão, cultura surda e direitos da comunidade. Responsável por todo o System Design do front-end.',
-    tags: ['Angular', 'Firebase', 'System Design', 'Administração'],
-    link: 'https://www.assp.org.br/',
+    displayUrl: 'felipelima91.github.io/plan-study-aws',
+    accent: '#f59e0b',
   },
   {
     image: 'image/a11y-tab-order.webp',
@@ -55,5 +54,18 @@ export const PROJECTS: Project[] = [
       'Script que percorre cada tela com Tab, desenha o foco e a ordem de navegação numerada e ligada por linhas, e aponta foco invisível ou fora da tela. Aplicado neste próprio portfólio.',
     tags: ['Playwright', 'Acessibilidade', 'Testes regressivos'],
     link: 'https://github.com/FelipeLima91/portfolio/blob/main/scripts/a11y-tab-order.mjs',
+    displayUrl: 'github.com/FelipeLima91/portfolio',
+    accent: '#3b82f6',
+  },
+  {
+    image: 'image/assp.webp',
+    category: 'Impacto Social · Coletivo & Voluntário',
+    title: 'ASSP - Associação dos Surdos de SP',
+    description:
+      'Contribuição coletiva e voluntária para a plataforma institucional da Associação dos Surdos de São Paulo, promovendo inclusão, cultura surda e direitos da comunidade. Responsável por todo o System Design do front-end.',
+    tags: ['Angular', 'Firebase', 'System Design', 'Administração'],
+    link: 'https://www.assp.org.br/',
+    displayUrl: 'assp.org.br',
+    accent: '#ef4444',
   },
 ];
