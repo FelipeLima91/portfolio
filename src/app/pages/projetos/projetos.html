@@ -8,57 +8,46 @@
   </div>
 
   <!--
-    Grade "bento": cards largos e estreitos alternados (largo, estreito / estreito, largo).
-    Cada card recebe a cor do projeto pela variável CSS --accent.
+    Cards empilhados: cada card "gruda" no topo (position: sticky) enquanto a página rola,
+    e o próximo sobe por cima dele. O de baixo encolhe um pouco (variável --shrink, calculada
+    no componente). Cada card recebe a cor do projeto pela variável CSS --accent.
   -->
-  <div class="projects-grid">
+  <div class="stack">
     @for (project of projects; track project.title; let i = $index) {
       <article
         class="project-card"
-        [class.is-wide]="isWide(i)"
         [id]="anchorId(project.title)"
         [style.--accent]="project.accent"
+        [style.--i]="i"
+        (focusin)="revealCard(i)"
       >
-        <a
-          [href]="project.link"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="project-link"
-          [attr.aria-label]="project.title + ' (abre em nova aba)'"
-        >
-          <div class="project-media">
-            <div class="browser">
-              <div class="browser-bar" aria-hidden="true">
-                <span class="browser-dots"><i></i><i></i><i></i></span>
-                <span class="browser-url">
-                  <span class="pi pi-lock"></span>
-                  {{ project.displayUrl }}
-                </span>
-              </div>
-              <img [src]="project.image" [alt]="'Prévia do projeto ' + project.title" loading="lazy" />
+        <div class="card-content">
+          <span class="card-number" aria-hidden="true">{{ indexLabel(i) }}</span>
+          <span class="card-category">{{ project.category }}</span>
+          <h3 class="card-title">{{ project.title }}</h3>
+          <p class="card-description">{{ project.description }}</p>
+
+          <ul class="card-tags" aria-label="Tecnologias utilizadas">
+            @for (tag of project.tags; track tag) {
+              <li>{{ tag }}</li>
+            }
+          </ul>
+
+          <a class="card-cta" [href]="project.link" target="_blank" rel="noopener noreferrer">
+            Ver projeto
+            <span class="visually-hidden">{{ project.title }} (abre em nova aba)</span>
+            <i class="pi pi-arrow-up-right" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <!-- A imagem também leva ao projeto, mas fica fora do Tab (o link acima já cumpre esse papel). -->
+        <a class="card-media" [href]="project.link" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+          <div class="browser">
+            <div class="browser-bar">
+              <span class="browser-dots"><i></i><i></i><i></i></span>
+              <span class="browser-url"><span class="pi pi-lock"></span>{{ project.displayUrl }}</span>
             </div>
-          </div>
-
-          <div class="project-body">
-            <div class="project-top">
-              <span class="project-index" aria-hidden="true">{{ indexLabel(i) }}</span>
-              <span class="project-category">{{ project.category }}</span>
-            </div>
-
-            <h3 class="project-title">{{ project.title }}</h3>
-            <p class="project-description">{{ project.description }}</p>
-
-            <div class="project-footer">
-              <ul class="project-tags" aria-label="Tecnologias utilizadas">
-                @for (tag of project.tags; track tag) {
-                  <li>{{ tag }}</li>
-                }
-              </ul>
-
-              <span class="project-cta" aria-hidden="true">
-                <i class="pi pi-arrow-up-right"></i>
-              </span>
-            </div>
+            <img [src]="project.image" alt="" loading="lazy" />
           </div>
         </a>
       </article>
