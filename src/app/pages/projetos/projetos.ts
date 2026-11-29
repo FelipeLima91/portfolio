@@ -19,4 +19,18 @@ export class ProjetosComponent {
   }
 
   readonly anchorId = projectAnchorId;
+
+  /**
+   * Padrão da grade "bento", repetido a cada 4 cards:
+   * largo, estreito / estreito, largo.
+   */
+  isWide(index: number): boolean {
+    const position = index % 4;
+    return position === 0 || position === 3;
+  }
+
+  /** "01", "02"... */
+  indexLabel(index: number): string {
+    return String(index + 1).padStart(2, '0');
+  }
 }

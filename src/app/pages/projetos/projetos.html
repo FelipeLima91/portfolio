@@ -7,22 +7,44 @@
     </p>
   </div>
 
+  <!--
+    Grade "bento": cards largos e estreitos alternados (largo, estreito / estreito, largo).
+    Cada card recebe a cor do projeto pela variável CSS --accent.
+  -->
   <div class="projects-grid">
-    @for (project of projects; track project.title) {
-      <article class="project-card" [id]="anchorId(project.title)">
+    @for (project of projects; track project.title; let i = $index) {
+      <article
+        class="project-card"
+        [class.is-wide]="isWide(i)"
+        [id]="anchorId(project.title)"
+        [style.--accent]="project.accent"
+      >
         <a
           [href]="project.link"
           target="_blank"
           rel="noopener noreferrer"
           class="project-link"
-          [attr.aria-label]="'Abrir projeto ' + project.title + ' em nova aba'"
+          [attr.aria-label]="project.title + ' (abre em nova aba)'"
         >
           <div class="project-media">
-            <img [src]="project.image" [alt]="'Prévia do projeto ' + project.title" loading="lazy" />
+            <div class="browser">
+              <div class="browser-bar" aria-hidden="true">
+                <span class="browser-dots"><i></i><i></i><i></i></span>
+                <span class="browser-url">
+                  <span class="pi pi-lock"></span>
+                  {{ project.displayUrl }}
+                </span>
+              </div>
+              <img [src]="project.image" [alt]="'Prévia do projeto ' + project.title" loading="lazy" />
+            </div>
           </div>
 
           <div class="project-body">
-            <span class="project-category">{{ project.category }}</span>
+            <div class="project-top">
+              <span class="project-index" aria-hidden="true">{{ indexLabel(i) }}</span>
+              <span class="project-category">{{ project.category }}</span>
+            </div>
+
             <h3 class="project-title">{{ project.title }}</h3>
             <p class="project-description">{{ project.description }}</p>
 
@@ -33,9 +55,8 @@
                 }
               </ul>
 
-              <span class="project-cta">
-                Visitar
-                <i class="pi pi-arrow-up-right" aria-hidden="true"></i>
+              <span class="project-cta" aria-hidden="true">
+                <i class="pi pi-arrow-up-right"></i>
               </span>
             </div>
           </div>
