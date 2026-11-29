@@ -9,7 +9,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { CONTACT_EMAIL } from '../../pages/contato/contato.data';
-import { EditorTabsService } from '../../services/editor-tabs.service';
+import { SiteNavigationService } from '../../services/site-navigation.service';
 import { ThemeService } from '../../services/theme.service';
 import { CommandPaletteService } from './command-palette.service';
 import { scoreMatch } from './fuzzy-search';
@@ -47,7 +47,7 @@ const MAX_RESULTS = 12;
 export class CommandPaletteComponent implements PaletteActions {
   readonly palette = inject(CommandPaletteService);
   private readonly themeService = inject(ThemeService);
-  private readonly editorTabs = inject(EditorTabsService);
+  private readonly navigation = inject(SiteNavigationService);
 
   private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
   private readonly input = viewChild.required<ElementRef<HTMLInputElement>>('input');
@@ -94,24 +94,28 @@ export class CommandPaletteComponent implements PaletteActions {
   });
 
   constructor() {
-    // Abre/fecha o <dialog> sempre que o estado do serviço mudar.
-    effect(() => {
-      const dialog = this.dialog().nativeElement;
-      if (this.palette.isOpen() && !dialog.open) {
-        this.lastFocused = document.activeElement as HTMLElement | null;
-        this.query.set('');
-        this.activeIndex.set(0);
-        if (typeof dialog.showModal === 'function') {
-          dialog.showModal();
-        } else {
-          dialog.setAttribute('open', ''); // navegadores/ambientes sem suporte (ex: testes)
-        }
-        setTimeout(() => this.input().nativeElement.focus());
-      } else if (!this.palette.isOpen() && dialog.open) {
-        dialog.close?.();
-        dialog.removeAttribute('open');
+    // Abre/fecha o <dialog> sempre que o estado do serviço mudar
+    // (ex: botão "Buscar" do menu, que fica em outro componente).
+    effect(() => this.syncDialog(this.palette.isOpen()));
+  }
+
+  /** Deixa o <dialog> aberto ou fechado conforme `open`. */
+  private syncDialog(open: boolean): void {
+    const dialog = this.dialog().nativeElement;
+    if (open && !dialog.open) {
+      this.lastFocused = document.activeElement as HTMLElement | null;
+      this.query.set('');
+      this.activeIndex.set(0);
+      if (typeof dialog.showModal === 'function') {
+        dialog.showModal(); // já foca o campo de busca (primeiro elemento focável)
+      } else {
+        dialog.setAttribute('open', ''); // ambientes sem suporte (ex: testes)
       }
-    });
+      this.input().nativeElement.focus();
+    } else if (!open && dialog.open) {
+      dialog.close?.();
+      dialog.removeAttribute('open');
+    }
   }
 
   /** Ctrl+K / ⌘K de qualquer lugar; "/" também abre, quando não se está digitando. */
@@ -124,6 +128,9 @@ export class CommandPaletteComponent implements PaletteActions {
     if (isShortcut || (event.key === '/' && !isTyping && !this.palette.isOpen())) {
       event.preventDefault();
       this.palette.toggle();
+      // Abre na hora (sem esperar o próximo ciclo do Angular): quem digita rápido
+      // logo depois do atalho não perde as primeiras letras.
+      this.syncDialog(this.palette.isOpen());
     }
   }
 
@@ -197,48 +204,22 @@ export class CommandPaletteComponent implements PaletteActions {
 
   // ---------- Ações (PaletteActions) ----------
 
+  // A navegação em si fica no SiteNavigationService (também usado pelo menu).
+
   goToSection(sectionId: string): void {
-    if (sectionId === 'resumo') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      this.editorTabs.openAndFocus('resumo');
-      return;
-    }
-    this.goToElement(sectionId);
+    this.navigation.goToSection(sectionId, true);
   }
 
   goToElement(elementId: string): void {
-    const element = document.getElementById(elementId);
-    if (!element) return;
-    element.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    // Leva o foco junto, para o teclado continuar a partir dali.
-    const focusTarget = element.querySelector<HTMLElement>('a, button, summary') ?? element;
-    if (focusTarget === element && !element.hasAttribute('tabindex')) {
-      element.setAttribute('tabindex', '-1');
-    }
-    focusTarget.focus({ preventScroll: true });
+    this.navigation.goToElement(elementId);
   }
 
   openIaTab(blockId?: string): void {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    this.editorTabs.openAndFocus('ia');
-    if (!blockId) return;
-
-    // Rola o painel da aba até a caixa escolhida (depois que a aba ficou visível).
-    setTimeout(() => {
-      const panel = document.getElementById('panel-ia');
-      const block = document.getElementById(`ia-${blockId}`);
-      if (panel && block) {
-        const offset = block.getBoundingClientRect().top - panel.getBoundingClientRect().top;
-        panel.scrollTo({ top: panel.scrollTop + offset - 24, behavior: 'smooth' });
-      }
-    });
+    this.navigation.openIaTab(blockId);
   }
 
-  openArticle(): void {
-    const details = document.querySelector<HTMLDetailsElement>('#artigos details');
-    if (details) details.open = true;
-    this.goToElement('artigos');
-    document.querySelector<HTMLElement>('#artigos summary')?.focus({ preventScroll: true });
+  openArticle(articleId: string): void {
+    this.navigation.openArticle(articleId);
   }
 
   toggleTheme(): void {

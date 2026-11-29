@@ -4,54 +4,34 @@
       <span class="section-eyebrow">03 // Artigos &amp; Notas Técnicas</span>
       <h2 class="section-title">Artigos &amp; notas técnicas</h2>
       <p class="section-subtitle">
-        Textos práticos sobre o que eu aplico no dia a dia: acessibilidade, IA, front-end e AWS.
+        Textos práticos sobre o que eu aplico no dia a dia, do tutorial para iniciantes ao detalhe
+        técnico: testes, acessibilidade, IA, front-end e AWS.
       </p>
     </div>
 
     <span class="status-badge">
       <i class="pi pi-pencil" aria-hidden="true"></i>
-      1 publicado · {{ upcomingTopics.length }} em preparação
+      {{ articles.length }} publicados · {{ upcomingTopics.length }} em preparação
     </span>
   </div>
 
-  <!--
-    <details>/<summary> é um "abre e fecha" nativo do HTML: acessível por teclado
-    e leitor de tela sem nenhuma linha de JavaScript.
-  -->
-  <article class="featured-article">
-    <details>
-      <summary>
-        <span class="topic-index" aria-hidden="true">01</span>
+  <!-- Cada artigo publicado é um card que leva para a página do artigo (/artigos/:id). -->
+  @for (article of articles; track article.id) {
+    <article class="featured-article">
+      <a class="article-link" [routerLink]="['/artigos', article.id]">
+        <span class="topic-index" aria-hidden="true">{{ article.index }}</span>
         <span class="featured-head">
-          <span class="topic-tag">{{ featured.topic }} · {{ featured.readingTime }}</span>
-          <span class="featured-title">{{ featured.title }}</span>
-          <span class="topic-summary">{{ featured.summary }}</span>
+          <span class="topic-tag">{{ article.topic }} · {{ article.readingTime }}</span>
+          <h3 class="featured-title">{{ article.title }}</h3>
+          <span class="topic-summary">{{ article.summary }}</span>
         </span>
-        <span class="featured-toggle">
-          <span class="toggle-open">Ler artigo</span>
-          <span class="toggle-close">Fechar</span>
-          <i class="pi pi-chevron-down" aria-hidden="true"></i>
+        <span class="featured-cta" aria-hidden="true">
+          Ler artigo
+          <i class="pi pi-arrow-right"></i>
         </span>
-      </summary>
-
-      <div class="featured-body">
-        @for (section of featured.sections; track section.heading) {
-          <h3>{{ section.heading }}</h3>
-          @for (paragraph of section.paragraphs; track $index) {
-            <p>{{ paragraph }}</p>
-          }
-          @if (section.code) {
-            <pre><code>{{ section.code }}</code></pre>
-          }
-        }
-
-        <a class="featured-source" [href]="featured.sourceLink" target="_blank" rel="noopener noreferrer">
-          Ver o código completo no GitHub
-          <i class="pi pi-arrow-up-right" aria-hidden="true"></i>
-        </a>
-      </div>
-    </details>
-  </article>
+      </a>
+    </article>
+  }
 
   <div class="topics-list">
     @for (item of upcomingTopics; track item.index) {

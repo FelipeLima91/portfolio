@@ -8,14 +8,12 @@ import {
   signal,
 } from '@angular/core';
 import { trigger, transition, style, animate } from '@angular/animations';
-import { CurriculoComponent } from './pages/curriculo/curriculo';
-import { ProjetosComponent } from './pages/projetos/projetos';
-import { ArtigosComponent } from './pages/artigos/artigos';
-import { ContatoComponent } from './pages/contato/contato';
-import { ResumoComponent } from './pages/resumo/resumo';
+import { ViewportScroller } from '@angular/common';
+import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
+import { filter } from 'rxjs';
 import { CommandPaletteComponent } from './components/command-palette/command-palette';
 import { CommandPaletteService } from './components/command-palette/command-palette.service';
-import { EditorTabsService } from './services/editor-tabs.service';
+import { SiteNavigationService } from './services/site-navigation.service';
 import { ThemeService } from './services/theme.service';
 
 export type SectionId = 'resumo' | 'curriculo' | 'projetos' | 'artigos' | 'contato';
@@ -28,14 +26,7 @@ export interface NavItem {
 
 @Component({
   selector: 'app-root',
-  imports: [
-    CurriculoComponent,
-    ProjetosComponent,
-    ArtigosComponent,
-    ContatoComponent,
-    ResumoComponent,
-    CommandPaletteComponent,
-  ],
+  imports: [RouterOutlet, CommandPaletteComponent],
   templateUrl: './app.html',
   styleUrl: './app.scss',
   animations: [
@@ -50,8 +41,17 @@ export interface NavItem {
 export class App implements AfterViewInit, OnInit {
   private readonly destroyRef = inject(DestroyRef);
   readonly themeService = inject(ThemeService);
-  private readonly editorTabs = inject(EditorTabsService);
+  private readonly navigation = inject(SiteNavigationService);
+  private readonly router = inject(Router);
   readonly palette = inject(CommandPaletteService);
+
+  /** Observador do "scroll spy" (qual seção está na tela); recriado a cada navegação. */
+  private sectionObserver: IntersectionObserver | null = null;
+
+  constructor() {
+    // Ao rolar até uma #seção, desconta a altura do menu fixo.
+    inject(ViewportScroller).setOffset([0, 84]);
+  }
 
   readonly navItems: NavItem[] = [
     { id: 'curriculo', label: 'Currículo', index: '01' },
@@ -90,26 +90,20 @@ export class App implements AfterViewInit, OnInit {
     this.menuOpen.set(false);
   }
 
+  /** Links do menu. Funcionam na página inicial e também dentro de um artigo. */
   scrollToSection(sectionId: SectionId, event: Event): void {
     event.preventDefault();
     this.closeMenu();
     this.activeSection.set(sectionId);
-
-    if (sectionId === 'resumo') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      return;
-    }
-
-    const targetElement = document.getElementById(sectionId);
-    if (targetElement) {
-      targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    this.navigation.goToSection(sectionId);
   }
 
   /** Link "IA" do menu: volta ao topo e abre a aba ia-stack.md do editor. */
   openIaTab(event: Event): void {
-    this.scrollToSection('resumo', event);
-    this.editorTabs.openAndFocus('ia');
+    event.preventDefault();
+    this.closeMenu();
+    this.activeSection.set('resumo');
+    this.navigation.openIaTab();
   }
 
   scrollToTop(event: Event): void {
@@ -128,8 +122,19 @@ export class App implements AfterViewInit, OnInit {
     }
 
     window.scrollTo(0, 0);
-    this.setupScrollSpy();
     this.setupScrollListener();
+
+    // A cada troca de página: refaz o "scroll spy" (só a página inicial tem seções)
+    // e, dentro de um artigo, deixa "Artigos" marcado no menu.
+    this.router.events
+      .pipe(filter((event): event is NavigationEnd => event instanceof NavigationEnd))
+      .subscribe(() => {
+        if (!this.navigation.isHome()) {
+          this.activeSection.set('artigos');
+        }
+        setTimeout(() => this.setupScrollSpy());
+      });
+    this.destroyRef.onDestroy(() => this.sectionObserver?.disconnect());
   }
 
   private setupScrollListener(): void {
@@ -154,7 +159,12 @@ export class App implements AfterViewInit, OnInit {
       return;
     }
 
+    this.sectionObserver?.disconnect();
     const sections = document.querySelectorAll('section[id]');
+    if (sections.length === 0) {
+      return;
+    }
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -172,6 +182,6 @@ export class App implements AfterViewInit, OnInit {
     );
 
     sections.forEach((section) => observer.observe(section));
-    this.destroyRef.onDestroy(() => observer.disconnect());
+    this.sectionObserver = observer;
   }
 }

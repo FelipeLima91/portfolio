@@ -16,6 +16,8 @@
  *   npm run a11y:tab-order         # usa http://localhost:4200/
  *   npm run a11y:tab-order -- https://felipelima91.github.io/portfolio/
  *
+ *   A11Y_SCALE=2 npm run a11y:tab-order   # prints em alta resolução
+ *
  * Saída: pasta a11y-report/ com um PNG e um JSON por viewport.
  * O processo termina com código 1 se encontrar problemas (útil em CI).
  */
@@ -25,6 +27,8 @@ import { chromium } from 'playwright';
 const url = process.argv[2] ?? 'http://localhost:4200/';
 const outDir = process.argv[3] ?? 'a11y-report';
 const MAX_STOPS = 80;
+// Escala dos prints (ex: A11Y_SCALE=2 gera imagens em alta resolução para telas grandes).
+const SCALE = Number(process.env.A11Y_SCALE ?? 1);
 
 const VIEWPORTS = [
   { name: 'desktop', width: 1366, height: 900 },
@@ -137,7 +141,7 @@ function drawOverlay(stops) {
 }
 
 async function auditViewport(browser, viewport) {
-  const page = await browser.newPage({ viewport });
+  const page = await browser.newPage({ viewport, deviceScaleFactor: SCALE });
   // "reduce" desliga animações, para o print não pegar nada no meio do caminho.
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(url, { waitUntil: 'networkidle' });

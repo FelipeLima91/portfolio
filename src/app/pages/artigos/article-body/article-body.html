@@ -1,0 +1,82 @@
+<div class="article-content">
+  @for (section of article().sections; track section.heading; let s = $index) {
+    <h3>{{ section.heading }}</h3>
+
+    @for (block of section.blocks; track $index; let b = $index) {
+      @switch (block.type) {
+        @case ('p') {
+          <p>
+            @for (part of block.text | inlineCode; track $index) {
+              @if (part.code) { <code>{{ part.text }}</code> } @else { {{ part.text }} }
+            }
+          </p>
+        }
+        @case ('list') {
+          <ul>
+            @for (item of block.items; track $index) {
+              <li>
+                @for (part of item | inlineCode; track $index) {
+                  @if (part.code) { <code>{{ part.text }}</code> } @else { {{ part.text }} }
+                }
+              </li>
+            }
+          </ul>
+        }
+        @case ('tip') {
+          <p class="article-tip">
+            <i class="pi pi-lightbulb" aria-hidden="true"></i>
+            <span>{{ block.text }}</span>
+          </p>
+        }
+        @case ('code') {
+          <div class="code-block">
+            <div class="code-head">
+              <span>{{ block.label }}</span>
+              <button type="button" class="copy-btn" (click)="copy(block.code, article().id + s + '-' + b)">
+                <i class="pi" [class]="copiedKey() === article().id + s + '-' + b ? 'pi-check' : 'pi-copy'" aria-hidden="true"></i>
+                <span aria-live="polite">{{ copiedKey() === article().id + s + '-' + b ? 'Copiado!' : 'Copiar' }}</span>
+              </button>
+            </div>
+            <pre><code>{{ block.code }}</code></pre>
+          </div>
+        }
+        @case ('prompt') {
+          <div class="prompt-block">
+            <div class="code-head">
+              <span><i class="pi pi-sparkles" aria-hidden="true"></i> Peça para a IA</span>
+              <button type="button" class="copy-btn" (click)="copy(block.text, article().id + s + '-' + b)">
+                <i class="pi" [class]="copiedKey() === article().id + s + '-' + b ? 'pi-check' : 'pi-copy'" aria-hidden="true"></i>
+                <span aria-live="polite">{{ copiedKey() === article().id + s + '-' + b ? 'Copiado!' : 'Copiar' }}</span>
+              </button>
+            </div>
+            <p>{{ block.text }}</p>
+          </div>
+        }
+        @case ('figure') {
+          <figure class="article-figure">
+            <button type="button" class="figure-zoom" (click)="zoom.emit(block.figure)">
+              <img
+                [src]="block.figure.src"
+                [alt]="block.figure.alt"
+                [width]="block.figure.width"
+                [height]="block.figure.height"
+                loading="lazy"
+              />
+              <span class="zoom-hint">
+                <i class="pi pi-search-plus" aria-hidden="true"></i>
+                Ampliar imagem
+              </span>
+            </button>
+            <figcaption>{{ block.figure.caption }}</figcaption>
+          </figure>
+        }
+      }
+    }
+  }
+
+  <a class="featured-source" [href]="article().sourceLink" target="_blank" rel="noopener noreferrer">
+    {{ article().sourceLabel }}
+    <i class="pi pi-arrow-up-right" aria-hidden="true"></i>
+  </a>
+
+</div>

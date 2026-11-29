@@ -1,0 +1,63 @@
+<div class="article-page">
+  @if (article(); as article) {
+    <nav class="breadcrumb" aria-label="Você está em">
+      <a routerLink="/" fragment="artigos">
+        <i class="pi pi-arrow-left" aria-hidden="true"></i>
+        Todos os artigos
+      </a>
+    </nav>
+
+    <header class="article-header">
+      <span class="article-eyebrow">{{ article.index }} // {{ article.topic }}</span>
+      <h1 #heading tabindex="-1">{{ article.title }}</h1>
+      <p class="article-lead">{{ article.summary }}</p>
+      <p class="article-meta">
+        <span><i class="pi pi-user" aria-hidden="true"></i> Felipe Lima de Oliveira</span>
+        <span><i class="pi pi-clock" aria-hidden="true"></i> {{ article.readingTime }}</span>
+      </p>
+    </header>
+
+    <app-article-body [article]="article" (zoom)="openImage($event)"></app-article-body>
+
+    <nav class="article-pager" aria-label="Outros artigos">
+      @if (previous(); as previous) {
+        <a class="pager-link" [routerLink]="['/artigos', previous.id]">
+          <span class="pager-label"><i class="pi pi-arrow-left" aria-hidden="true"></i> Artigo anterior</span>
+          <span class="pager-title">{{ previous.title }}</span>
+        </a>
+      }
+      @if (next(); as next) {
+        <a class="pager-link pager-next" [routerLink]="['/artigos', next.id]">
+          <span class="pager-label">Próximo artigo <i class="pi pi-arrow-right" aria-hidden="true"></i></span>
+          <span class="pager-title">{{ next.title }}</span>
+        </a>
+      }
+    </nav>
+  } @else {
+    <div class="not-found">
+      <h1 #heading tabindex="-1">Artigo não encontrado</h1>
+      <p>O endereço pode estar errado ou o artigo mudou de lugar.</p>
+      <a routerLink="/" fragment="artigos" class="btn-primary">Ver todos os artigos</a>
+    </div>
+  }
+
+<!-- Imagem do artigo em tela cheia, em alta resolução -->
+<dialog #lightbox class="lightbox" aria-label="Imagem ampliada" (click)="onLightboxClick($event)" (close)="zoomed.set(null)">
+  @if (zoomed(); as image) {
+    <div class="lightbox-content">
+      <img [src]="image.fullSrc" [alt]="image.alt" />
+      <div class="lightbox-bar">
+        <p>{{ image.caption }}</p>
+        <a [href]="image.fullSrc" target="_blank" rel="noopener noreferrer">
+          Abrir em nova aba
+          <i class="pi pi-external-link" aria-hidden="true"></i>
+        </a>
+        <button type="button" class="lightbox-close" autofocus (click)="closeImage()">
+          Fechar
+          <kbd>Esc</kbd>
+        </button>
+      </div>
+    </div>
+  }
+</dialog>
+</div>
