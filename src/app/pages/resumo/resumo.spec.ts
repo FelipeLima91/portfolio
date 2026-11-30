@@ -51,4 +51,14 @@ describe('ResumoComponent', () => {
     button?.click();
     expect(component.activeTab()).toBe('ia');
   });
+
+  it('should play the hero typing animation only once per page load', () => {
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.querySelector('.editor-window')?.classList).not.toContain('intro-done');
+
+    // Recria o componente, como acontece ao abrir um artigo e voltar para a home.
+    const second = TestBed.createComponent(ResumoComponent);
+    second.detectChanges();
+    expect((second.nativeElement as HTMLElement).querySelector('.editor-window')?.classList).toContain('intro-done');
+  });
 });

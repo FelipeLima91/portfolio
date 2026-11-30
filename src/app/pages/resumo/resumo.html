@@ -1,5 +1,5 @@
 <div class="resumo-wrapper">
-  <div class="editor-window" appRevealOnScroll>
+  <div class="editor-window" appRevealOnScroll [class.intro-done]="skipIntro">
     <div class="editor-titlebar">
       <div class="window-controls" aria-hidden="true">
         <span class="dot dot-close"></span>
@@ -129,7 +129,7 @@
       tabindex="0"
       [class.is-inactive]="activeTab() !== 'ia'"
     >
-      <app-ia-panel></app-ia-panel>
+      <app-ia-panel [active]="activeTab() === 'ia'"></app-ia-panel>
     </div>
     </div>
 

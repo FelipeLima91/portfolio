@@ -3,6 +3,18 @@
   min-width: 0;
 }
 
+/* Terminal de abertura e conteúdo empilhados na mesma célula. */
+.ia-stage {
+  display: grid;
+  font-size: clamp(0.55rem, 2.65vw, 0.85rem);
+  line-height: 1.5;
+
+  > * {
+    grid-area: 1 / 1;
+    min-width: 0;
+  }
+}
+
 .ia-panel {
   display: flex;
   flex-direction: column;
@@ -11,8 +23,19 @@
   container-type: inline-size;
   /* Se a tela for estreita demais, rola só o painel — nunca a página inteira. */
   overflow-x: auto;
-  font-size: clamp(0.55rem, 2.65vw, 0.85rem);
-  line-height: 1.5;
+
+  /* visibility: hidden mantém o espaço, mas esconde da tela, do Tab e do leitor de tela. */
+  &.is-booting { visibility: hidden; }
+  &.is-revealed { animation: fadeIn 450ms ease-out; }
+}
+
+/* ---------- Terminal de abertura ---------- */
+
+.terminal-boot {
+  align-self: start;
+  overflow-x: auto;
+  font-variant-ligatures: none;
+  font-feature-settings: 'liga' 0, 'calt' 0;
 }
 
 .ascii-block,
@@ -135,4 +158,5 @@
 
 @media (prefers-reduced-motion: reduce) {
   .tone-cursor { animation: none; }
+  .ia-panel.is-revealed { animation: none; }
 }
