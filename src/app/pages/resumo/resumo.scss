@@ -216,6 +216,14 @@
     blink-caret 0.8s step-end 0.85s infinite;
 }
 
+/* Animação já tocou nesta visita: mostra o estado final direto (só o cursor continua piscando). */
+.intro-done {
+  .typing-wrapper { width: 100%; }
+  .typing-name { animation: none; border-right-color: transparent; }
+  .typing-role { animation: blink-caret 0.8s step-end infinite; }
+  .description-text { animation: none; opacity: 1; }
+}
+
 .description-text {
   margin: 1.5rem 0 0;
   max-width: 66ch;

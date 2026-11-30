@@ -1,6 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { RevealOnScrollDirective } from '../../directives/reveal-on-scroll.directive';
 import { EditorTabId, EditorTabsService } from '../../services/editor-tabs.service';
+import { IntroAnimationService } from '../../services/intro-animation.service';
 import { IaPanelComponent } from './ia-panel/ia-panel';
 
 export interface EditorTab {
@@ -31,6 +32,20 @@ export class ResumoComponent {
 
   /** A aba ativa vem do serviço, para o menu de cima também poder trocá-la. */
   readonly activeTab = this.editorTabs.activeTab;
+
+  private readonly intro = inject(IntroAnimationService);
+
+  /**
+   * A digitação do "Felipe, desenvolvedor de software" toca só uma vez por
+   * carregamento da página. Se o componente for recriado (ex: abriu um artigo
+   * e voltou), o texto já aparece pronto. Apertar F5 zera o serviço e a
+   * animação volta a tocar.
+   */
+  readonly skipIntro: boolean = this.intro.hasPlayed('resumo');
+
+  constructor() {
+    this.intro.markPlayed('resumo');
+  }
 
   selectTab(tabId: EditorTabId): void {
     this.editorTabs.select(tabId);
