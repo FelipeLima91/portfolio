@@ -30,7 +30,9 @@ describe('ArtigosComponent', () => {
     expect(links).toEqual(['/artigos/playwright-do-zero', '/artigos/navegacao-teclado-playwright']);
   });
 
-  it('should list the upcoming topics as "Em breve"', () => {
-    expect((fixture.nativeElement as HTMLElement).querySelectorAll('.topic-status').length).toBe(3);
+  it('should not show unpublished "Em breve" topics', () => {
+    const text = (fixture.nativeElement as HTMLElement).textContent ?? '';
+    expect(text).not.toContain('Em breve');
+    expect(text).not.toContain('em preparação');
   });
 });

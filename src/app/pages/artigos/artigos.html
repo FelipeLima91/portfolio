@@ -11,7 +11,7 @@
 
     <span class="status-badge">
       <i class="pi pi-pencil" aria-hidden="true"></i>
-      {{ articles.length }} publicados · {{ upcomingTopics.length }} em preparação
+      {{ articles.length }} publicados
     </span>
   </div>
 
@@ -32,18 +32,4 @@
       </a>
     </article>
   }
-
-  <div class="topics-list">
-    @for (item of upcomingTopics; track item.index) {
-      <article class="topic-row">
-        <span class="topic-index" aria-hidden="true">{{ item.index }}</span>
-        <div class="topic-content">
-          <span class="topic-tag">{{ item.topic }}</span>
-          <h3 class="topic-title">{{ item.title }}</h3>
-          <p class="topic-summary">{{ item.summary }}</p>
-        </div>
-        <span class="topic-status">Em breve</span>
-      </article>
-    }
-  </div>
 </div>

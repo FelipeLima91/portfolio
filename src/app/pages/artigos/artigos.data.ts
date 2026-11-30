@@ -41,12 +41,6 @@ export interface PublishedArticle {
   sourceLabel: string;
 }
 
-export interface UpcomingTopic {
-  index: string;
-  topic: string;
-  title: string;
-  summary: string;
-}
 
 const PORTFOLIO_URL = 'https://felipelima91.github.io/portfolio/';
 
@@ -305,24 +299,3 @@ const KEYBOARD_AUDIT: PublishedArticle = {
 };
 
 export const PUBLISHED_ARTICLES: PublishedArticle[] = [PLAYWRIGHT_FROM_ZERO, KEYBOARD_AUDIT];
-
-export const UPCOMING_TOPICS: UpcomingTopic[] = [
-  {
-    index: '03',
-    topic: 'Front-end & Arquitetura',
-    title: 'Componentes escaláveis e acessíveis com Angular e TypeScript',
-    summary: 'Boas práticas de tipagem explícita, standalone components e performance de interface.',
-  },
-  {
-    index: '04',
-    topic: 'Cloud AWS',
-    title: 'Organizando estudos e soluções práticas com S3, EC2 e Lambda',
-    summary: 'Aprendizados da preparação para certificações AWS aplicados a projetos reais.',
-  },
-  {
-    index: '05',
-    topic: 'Observabilidade',
-    title: 'Monitoramento e diagnóstico de aplicações com Datadog e Splunk',
-    summary: 'Como logs estruturados e métricas aceleram a identificação de incidentes em produção.',
-  },
-];
