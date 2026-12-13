@@ -33,7 +33,13 @@
             }
           </ul>
 
-          <a class="card-cta" [href]="project.link" target="_blank" rel="noopener noreferrer">
+          <a
+            class="card-cta"
+            [href]="project.link"
+            target="_blank"
+            rel="noopener noreferrer"
+            (click)="onProjectClick(project, i, 'cta_button')"
+          >
             Ver projeto
             <span class="visually-hidden">{{ project.title }} (abre em nova aba)</span>
             <i class="pi pi-arrow-up-right" aria-hidden="true"></i>
@@ -41,7 +47,15 @@
         </div>
 
         <!-- A imagem também leva ao projeto, mas fica fora do Tab (o link acima já cumpre esse papel). -->
-        <a class="card-media" [href]="project.link" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+        <a
+          class="card-media"
+          [href]="project.link"
+          target="_blank"
+          rel="noopener noreferrer"
+          tabindex="-1"
+          aria-hidden="true"
+          (click)="onProjectClick(project, i, 'preview_image')"
+        >
           <div class="browser">
             <div class="browser-bar">
               <span class="browser-dots"><i></i><i></i><i></i></span>

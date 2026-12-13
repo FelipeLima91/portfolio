@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { RevealOnScrollDirective } from '../../directives/reveal-on-scroll.directive';
+import { AnalyticsService } from '../../services/analytics/analytics.service';
 import {
   PUBLISHED_ARTICLES,
   PublishedArticle,
@@ -16,6 +17,8 @@ import {
   styleUrl: './artigos.scss',
 })
 export class ArtigosComponent {
+  private readonly analytics = inject(AnalyticsService);
+
   // Getters (em vez de "readonly x = CONSTANTE"): os dados são lidos só na hora de
   // desenhar a tela. No empacotamento dos testes (Vitest), este arquivo de dados é
   // compartilhado com a paleta de comandos e podia ainda não estar inicializado
@@ -26,5 +29,14 @@ export class ArtigosComponent {
 
   get upcomingTopics(): UpcomingTopic[] {
     return UPCOMING_TOPICS;
+  }
+
+  onArticleClick(article: PublishedArticle): void {
+    this.analytics.track('article_card_click', {
+      article_id: article.id,
+      article_title: article.title,
+      article_topic: article.topic,
+      source: 'artigos_list',
+    });
   }
 }

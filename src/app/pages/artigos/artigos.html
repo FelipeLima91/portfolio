@@ -18,7 +18,7 @@
   <!-- Cada artigo publicado é um card que leva para a página do artigo (/artigos/:id). -->
   @for (article of articles; track article.id) {
     <article class="featured-article">
-      <a class="article-link" [routerLink]="['/artigos', article.id]">
+      <a class="article-link" [routerLink]="['/artigos', article.id]" (click)="onArticleClick(article)">
         <span class="topic-index" aria-hidden="true">{{ article.index }}</span>
         <span class="featured-head">
           <span class="topic-tag">{{ article.topic }} · {{ article.readingTime }}</span>

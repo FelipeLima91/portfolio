@@ -1,5 +1,7 @@
 import { Component, DestroyRef, ElementRef, afterNextRender, inject } from '@angular/core';
 import { RevealOnScrollDirective } from '../../directives/reveal-on-scroll.directive';
+import { ProjectClickElement } from '../../services/analytics/analytics.events';
+import { AnalyticsService } from '../../services/analytics/analytics.service';
 import { PROJECTS, Project, projectAnchorId } from './projetos.data';
 
 @Component({
@@ -12,6 +14,7 @@ import { PROJECTS, Project, projectAnchorId } from './projetos.data';
 export class ProjetosComponent {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly analytics = inject(AnalyticsService);
 
   // Getter (em vez de "readonly x = CONSTANTE"): os dados são lidos só na hora de
   // desenhar a tela. No empacotamento dos testes (Vitest), este arquivo de dados é
@@ -31,6 +34,16 @@ export class ProjetosComponent {
   /** "01", "02"... */
   indexLabel(index: number): string {
     return String(index + 1).padStart(2, '0');
+  }
+
+  onProjectClick(project: Project, index: number, element: ProjectClickElement): void {
+    this.analytics.track('project_click', {
+      project_title: project.title,
+      project_category: project.category,
+      link_url: project.link,
+      position: index + 1,
+      element,
+    });
   }
 
   /**

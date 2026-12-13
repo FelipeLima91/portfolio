@@ -1,5 +1,6 @@
 import {
   Component,
+  DestroyRef,
   ElementRef,
   HostListener,
   computed,
@@ -8,7 +9,8 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { CONTACT_EMAIL } from '../../pages/contato/contato.data';
+import { CONTACT_EMAIL, SOCIAL_LINKS } from '../../pages/contato/contato.data';
+import { AnalyticsService } from '../../services/analytics/analytics.service';
 import { SiteNavigationService } from '../../services/site-navigation.service';
 import { ThemeService } from '../../services/theme.service';
 import { CommandPaletteService } from './command-palette.service';
@@ -28,6 +30,7 @@ interface ResultGroup {
 }
 
 const MAX_RESULTS = 12;
+const SEARCH_TRACK_DEBOUNCE_MS = 600;
 
 /**
  * Paleta de comandos no estilo do VS Code (Ctrl+K / ⌘K).
@@ -48,6 +51,8 @@ export class CommandPaletteComponent implements PaletteActions {
   readonly palette = inject(CommandPaletteService);
   private readonly themeService = inject(ThemeService);
   private readonly navigation = inject(SiteNavigationService);
+  private readonly analytics = inject(AnalyticsService);
+  private readonly destroyRef = inject(DestroyRef);
 
   private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
   private readonly input = viewChild.required<ElementRef<HTMLInputElement>>('input');
@@ -61,6 +66,7 @@ export class CommandPaletteComponent implements PaletteActions {
   private lastFocused: HTMLElement | null = null;
   /** false quando a paleta fecha porque um comando foi executado (o comando decide o foco). */
   private restoreFocusOnClose = true;
+  private searchDebounceTimer: ReturnType<typeof setTimeout> | null = null;
 
   /** Resultados já filtrados, ordenados e separados por grupo. */
   readonly groups = computed<ResultGroup[]>(() => {
@@ -97,6 +103,7 @@ export class CommandPaletteComponent implements PaletteActions {
     // Abre/fecha o <dialog> sempre que o estado do serviço mudar
     // (ex: botão "Buscar" do menu, que fica em outro componente).
     effect(() => this.syncDialog(this.palette.isOpen()));
+    this.destroyRef.onDestroy(() => this.clearSearchTimer());
   }
 
   /** Deixa o <dialog> aberto ou fechado conforme `open`. */
@@ -113,6 +120,7 @@ export class CommandPaletteComponent implements PaletteActions {
       }
       this.input().nativeElement.focus();
     } else if (!open && dialog.open) {
+      this.clearSearchTimer();
       dialog.close?.();
       dialog.removeAttribute('open');
     }
@@ -127,7 +135,11 @@ export class CommandPaletteComponent implements PaletteActions {
 
     if (isShortcut || (event.key === '/' && !isTyping && !this.palette.isOpen())) {
       event.preventDefault();
+      const willOpen = !this.palette.isOpen();
       this.palette.toggle();
+      if (willOpen) {
+        this.analytics.track('command_palette_open', { trigger: 'keyboard_shortcut' });
+      }
       // Abre na hora (sem esperar o próximo ciclo do Angular): quem digita rápido
       // logo depois do atalho não perde as primeiras letras.
       this.syncDialog(this.palette.isOpen());
@@ -137,6 +149,7 @@ export class CommandPaletteComponent implements PaletteActions {
   onInput(value: string): void {
     this.query.set(value);
     this.activeIndex.set(0);
+    this.scheduleSearchTrack(value);
   }
 
   /** Setas, Enter, Home e End dentro do campo de busca. */
@@ -163,6 +176,14 @@ export class CommandPaletteComponent implements PaletteActions {
 
   execute(command: PaletteCommand | undefined): void {
     if (!command) return;
+    const hasQuery = this.query().trim().length > 0;
+    this.clearSearchTimer();
+    this.analytics.track('command_palette_select', {
+      command_id: command.id,
+      command_group: command.group,
+      command_label: command.label,
+      has_query: hasQuery,
+    });
     // Fecha o <dialog> ANTES de rodar o comando: enquanto ele está aberto (modal),
     // o resto da página fica inerte e o comando não conseguiria mover o foco.
     this.restoreFocusOnClose = false;
@@ -179,6 +200,7 @@ export class CommandPaletteComponent implements PaletteActions {
 
   /** Evento "close" do <dialog> (Esc, clique fora ou comando executado). */
   onDialogClose(): void {
+    this.clearSearchTimer();
     this.palette.close();
     if (this.restoreFocusOnClose) {
       this.lastFocused?.focus?.();
@@ -194,6 +216,7 @@ export class CommandPaletteComponent implements PaletteActions {
   }
 
   private hideDialog(): void {
+    this.clearSearchTimer();
     const dialog = this.dialog().nativeElement;
     if (typeof dialog.close === 'function' && dialog.open) {
       dialog.close();
@@ -215,6 +238,7 @@ export class CommandPaletteComponent implements PaletteActions {
   }
 
   openIaTab(blockId?: string): void {
+    this.analytics.track('editor_tab_switch', { tab_id: 'ia', source: 'command_palette' });
     this.navigation.openIaTab(blockId);
   }
 
@@ -224,12 +248,17 @@ export class CommandPaletteComponent implements PaletteActions {
 
   toggleTheme(): void {
     this.themeService.toggleTheme();
+    this.analytics.track('theme_toggle', {
+      theme: this.themeService.theme(),
+      source: 'command_palette',
+    });
     this.showToast(this.themeService.isDark() ? 'Modo escuro ativado' : 'Modo claro ativado');
   }
 
   async copyEmail(): Promise<void> {
     try {
       await navigator.clipboard.writeText(CONTACT_EMAIL);
+      this.analytics.track('contact_email_copy', { source: 'command_palette' });
       this.showToast(`E-mail copiado: ${CONTACT_EMAIL}`);
     } catch {
       this.showToast(`E-mail: ${CONTACT_EMAIL}`);
@@ -237,10 +266,38 @@ export class CommandPaletteComponent implements PaletteActions {
   }
 
   openUrl(url: string): void {
+    const social = SOCIAL_LINKS.find((link) => link.url === url);
+    this.analytics.track('social_link_click', {
+      network: social?.name ?? 'external',
+      link_url: url,
+      source: 'command_palette',
+    });
     window.open(url, '_blank', 'noopener,noreferrer');
   }
 
   // ---------- Auxiliares ----------
+
+  private scheduleSearchTrack(rawValue: string): void {
+    this.clearSearchTimer();
+    const term = rawValue.trim();
+    if (term.length < 2) {
+      return;
+    }
+
+    this.searchDebounceTimer = setTimeout(() => {
+      this.analytics.track('search', {
+        search_term: term,
+        results_count: this.flatResults().length,
+      });
+    }, SEARCH_TRACK_DEBOUNCE_MS);
+  }
+
+  private clearSearchTimer(): void {
+    if (this.searchDebounceTimer !== null) {
+      clearTimeout(this.searchDebounceTimer);
+      this.searchDebounceTimer = null;
+    }
+  }
 
   private showToast(message: string): void {
     this.toast.set(message);

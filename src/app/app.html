@@ -52,7 +52,7 @@
         <button
           type="button"
           class="search-trigger"
-          (click)="palette.open()"
+          (click)="openCommandPalette()"
           aria-label="Buscar no site"
           aria-haspopup="dialog"
           aria-keyshortcuts="Control+K Meta+K"
@@ -66,7 +66,7 @@
         <button
           type="button"
           class="theme-toggle"
-          (click)="themeService.toggleTheme()"
+          (click)="toggleTheme()"
           [attr.aria-pressed]="themeService.isDark()"
           [attr.aria-label]="themeService.isDark() ? 'Ativar modo claro' : 'Ativar modo noturno'"
           [attr.title]="themeService.isDark() ? 'Modo claro' : 'Modo noturno'"
@@ -110,7 +110,7 @@
       <a
         href="#resumo"
         class="footer-top"
-        (click)="scrollToTop($event)"
+        (click)="scrollToTop($event, 'footer')"
       >
         Voltar ao topo
         <i class="pi pi-arrow-up" aria-hidden="true"></i>

@@ -32,7 +32,7 @@
           <div class="code-block">
             <div class="code-head">
               <span>{{ block.label }}</span>
-              <button type="button" class="copy-btn" (click)="copy(block.code, article().id + s + '-' + b)">
+              <button type="button" class="copy-btn" (click)="copy(block.code, article().id + s + '-' + b, 'code', block.label)">
                 <i class="pi" [class]="copiedKey() === article().id + s + '-' + b ? 'pi-check' : 'pi-copy'" aria-hidden="true"></i>
                 <span aria-live="polite">{{ copiedKey() === article().id + s + '-' + b ? 'Copiado!' : 'Copiar' }}</span>
               </button>
@@ -44,7 +44,7 @@
           <div class="prompt-block">
             <div class="code-head">
               <span><i class="pi pi-sparkles" aria-hidden="true"></i> Peça para a IA</span>
-              <button type="button" class="copy-btn" (click)="copy(block.text, article().id + s + '-' + b)">
+              <button type="button" class="copy-btn" (click)="copy(block.text, article().id + s + '-' + b, 'prompt', section.heading)">
                 <i class="pi" [class]="copiedKey() === article().id + s + '-' + b ? 'pi-check' : 'pi-copy'" aria-hidden="true"></i>
                 <span aria-live="polite">{{ copiedKey() === article().id + s + '-' + b ? 'Copiado!' : 'Copiar' }}</span>
               </button>
@@ -74,7 +74,13 @@
     }
   }
 
-  <a class="featured-source" [href]="article().sourceLink" target="_blank" rel="noopener noreferrer">
+  <a
+    class="featured-source"
+    [href]="article().sourceLink"
+    target="_blank"
+    rel="noopener noreferrer"
+    (click)="onSourceClick()"
+  >
     {{ article().sourceLabel }}
     <i class="pi pi-arrow-up-right" aria-hidden="true"></i>
   </a>

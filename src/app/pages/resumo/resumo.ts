@@ -1,5 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { RevealOnScrollDirective } from '../../directives/reveal-on-scroll.directive';
+import { AnalyticsEventMap, EditorTabSource } from '../../services/analytics/analytics.events';
+import { AnalyticsService } from '../../services/analytics/analytics.service';
 import { EditorTabId, EditorTabsService } from '../../services/editor-tabs.service';
 import { IntroAnimationService } from '../../services/intro-animation.service';
 import { IaPanelComponent } from './ia-panel/ia-panel';
@@ -12,6 +14,8 @@ export interface EditorTab {
   /** Ícone do PrimeIcons exibido no lugar da sigla (ex: "pi-sparkles"). */
   icon?: string;
 }
+
+type HeroCtaName = AnalyticsEventMap['hero_cta_click']['cta_name'];
 
 @Component({
   selector: 'app-resumo',
@@ -29,6 +33,7 @@ export class ResumoComponent {
   ];
 
   private readonly editorTabs = inject(EditorTabsService);
+  private readonly analytics = inject(AnalyticsService);
 
   /** A aba ativa vem do serviço, para o menu de cima também poder trocá-la. */
   readonly activeTab = this.editorTabs.activeTab;
@@ -47,12 +52,21 @@ export class ResumoComponent {
     this.intro.markPlayed('resumo');
   }
 
-  selectTab(tabId: EditorTabId): void {
+  selectTab(tabId: EditorTabId, source: EditorTabSource = 'tab_click'): void {
+    const changed = this.activeTab() !== tabId;
     this.editorTabs.select(tabId);
+    if (changed) {
+      this.analytics.track('editor_tab_switch', { tab_id: tabId, source });
+    }
   }
 
   /** Botão "Minha stack de IA" do topo. */
   openIaTab(): void {
+    this.analytics.track('hero_cta_click', {
+      cta_name: 'minha_stack_ia',
+      target_section: 'ia_tab',
+    });
+    this.analytics.track('editor_tab_switch', { tab_id: 'ia', source: 'hero_cta' });
     this.editorTabs.openAndFocus('ia');
   }
 
@@ -84,12 +98,18 @@ export class ResumoComponent {
 
     event.preventDefault();
     const nextTab = this.tabs[nextIndex];
-    this.selectTab(nextTab.id);
+    this.selectTab(nextTab.id, 'tab_keyboard');
     document.getElementById(`tab-${nextTab.id}`)?.focus();
   }
 
-  scrollTo(sectionId: string, event: Event): void {
+  scrollTo(sectionId: string, event: Event, ctaName?: HeroCtaName): void {
     event.preventDefault();
+    if (ctaName) {
+      this.analytics.track('hero_cta_click', {
+        cta_name: ctaName,
+        target_section: sectionId,
+      });
+    }
     const element = document.getElementById(sectionId);
     if (element) {
       element.scrollIntoView({ behavior: 'smooth', block: 'start' });

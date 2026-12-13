@@ -1,5 +1,6 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { RevealOnScrollDirective } from '../../directives/reveal-on-scroll.directive';
+import { AnalyticsService } from '../../services/analytics/analytics.service';
 import { CONTACT_EMAIL, SOCIAL_LINKS, SocialLink } from './contato.data';
 
 @Component({
@@ -10,6 +11,8 @@ import { CONTACT_EMAIL, SOCIAL_LINKS, SocialLink } from './contato.data';
   styleUrl: './contato.scss',
 })
 export class ContatoComponent {
+  private readonly analytics = inject(AnalyticsService);
+
   get email(): string {
     return CONTACT_EMAIL;
   }
@@ -32,11 +35,20 @@ export class ContatoComponent {
     try {
       await navigator.clipboard.writeText(this.email);
       this.copied.set(true);
+      this.analytics.track('contact_email_copy', { source: 'contato_section' });
       setTimeout(() => {
         this.copied.set(false);
       }, 2200);
     } catch {
       this.copied.set(false);
     }
+  }
+
+  onSocialClick(item: SocialLink): void {
+    this.analytics.track('social_link_click', {
+      network: item.name,
+      link_url: item.url,
+      source: 'contato_section',
+    });
   }
 }

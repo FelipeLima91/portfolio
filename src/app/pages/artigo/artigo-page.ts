@@ -11,6 +11,8 @@ import {
 } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
+import { ArticleNavAction } from '../../services/analytics/analytics.events';
+import { AnalyticsService } from '../../services/analytics/analytics.service';
 import { ArticleBodyComponent } from '../artigos/article-body/article-body';
 import { ArticleFigure, PUBLISHED_ARTICLES, PublishedArticle } from '../artigos/artigos.data';
 
@@ -33,6 +35,7 @@ const DEFAULT_DESCRIPTION =
 export class ArticlePageComponent implements OnDestroy {
   private readonly title = inject(Title);
   private readonly meta = inject(Meta);
+  private readonly analytics = inject(AnalyticsService);
 
   readonly id = input<string>('');
 
@@ -67,6 +70,15 @@ export class ArticlePageComponent implements OnDestroy {
     return index === -1 ? undefined : PUBLISHED_ARTICLES[index + step];
   }
 
+  onArticleNavClick(action: ArticleNavAction, targetArticleId?: string): void {
+    const currentArticleId = this.article()?.id;
+    this.analytics.track('article_nav_click', {
+      action,
+      ...(currentArticleId ? { current_article_id: currentArticleId } : {}),
+      ...(targetArticleId ? { target_article_id: targetArticleId } : {}),
+    });
+  }
+
   // ---------- Imagem ampliada ("lightbox") ----------
 
   private readonly lightbox = viewChild<ElementRef<HTMLDialogElement>>('lightbox');
@@ -76,6 +88,11 @@ export class ArticlePageComponent implements OnDestroy {
 
   openImage(figure: ArticleFigure): void {
     this.zoomed.set(figure);
+    this.analytics.track('article_image_zoom', {
+      article_id: this.article()?.id ?? this.id(),
+      image_src: figure.fullSrc,
+      image_alt: figure.alt,
+    });
     const dialog = this.lightbox()?.nativeElement;
     if (!dialog) return;
     // <dialog> nativo: deixa o resto da página inerte, fecha com Esc e devolve o foco.
@@ -87,6 +104,13 @@ export class ArticlePageComponent implements OnDestroy {
       } else {
         dialog.setAttribute('open', '');
       }
+    });
+  }
+
+  onLightboxOpenTab(figure: ArticleFigure): void {
+    this.analytics.track('article_image_open_tab', {
+      article_id: this.article()?.id ?? this.id(),
+      image_src: figure.fullSrc,
     });
   }
 
