@@ -161,9 +161,9 @@ export class App implements AfterViewInit, OnInit {
     window.scrollTo(0, 0);
     this.setupScrollListener();
 
-    // A cada troca de página: registra page_view no GA4, reseta marcos de rolagem,
-    // refaz o "scroll spy" (só a página inicial tem seções) e, dentro de um artigo,
-    // deixa "Artigos" marcado no menu.
+    // A cada troca de página: reseta marcos de rolagem, refaz o "scroll spy"
+    // (só a página inicial tem seções) e, dentro de um artigo, deixa "Artigos" marcado no menu.
+    // Os `page_view` são enviados automaticamente pela Google Tag + Medição Otimizada (history pushState).
     this.router.events
       .pipe(filter((event): event is NavigationEnd => event instanceof NavigationEnd))
       .subscribe((event) => {
@@ -173,11 +173,7 @@ export class App implements AfterViewInit, OnInit {
         if (!this.navigation.isHome()) {
           this.activeSection.set('artigos');
         }
-        // Aguarda um ciclo para o componente da rota atualizar document.title antes do page_view.
-        setTimeout(() => {
-          this.analytics.trackPageView(this.currentPagePath);
-          this.setupScrollSpy();
-        });
+        setTimeout(() => this.setupScrollSpy());
       });
     this.destroyRef.onDestroy(() => this.sectionObserver?.disconnect());
   }

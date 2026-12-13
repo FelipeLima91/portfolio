@@ -95,6 +95,14 @@ export interface AnalyticsEventMap {
     source: 'artigos_list';
   };
 
+  /** Visualização da página completa de um artigo (/artigos/:id). */
+  article_view: {
+    article_id: string;
+    article_title: string;
+    article_topic: string;
+    reading_time: string;
+  };
+
   /** Cliques de navegação interna da página de artigo (voltar, anterior, próximo). */
   article_nav_click: {
     action: ArticleNavAction;

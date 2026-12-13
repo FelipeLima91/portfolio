@@ -38,12 +38,15 @@ describe('AnalyticsService', () => {
     it('rejects empty, placeholder, and malformed IDs', () => {
       expect(isValidMeasurementId('')).toBe(false);
       expect(isValidMeasurementId('G-XXXXXXXXXX')).toBe(false);
+      expect(isValidMeasurementId('GTM-XXXXXXXX')).toBe(false);
       expect(isValidMeasurementId('UA-123456-1')).toBe(false);
       expect(isValidMeasurementId('G-123')).toBe(false);
     });
 
-    it('accepts valid GA4 measurement IDs', () => {
+    it('accepts valid GA4 and unified Google Tag IDs', () => {
       expect(isValidMeasurementId('G-AB12CD34EF')).toBe(true);
+      expect(isValidMeasurementId('GTM-NCRCD5VX')).toBe(true);
+      expect(isValidMeasurementId('GT-AB12CD34')).toBe(true);
     });
   });
 
@@ -55,23 +58,36 @@ describe('AnalyticsService', () => {
     expect(document.getElementById('ga4-gtag-script')).toBeNull();
   });
 
-  it('initializes dataLayer, gtag, and injects script once for a valid GA4 ID', () => {
+  it('initializes dataLayer, gtag, and injects gtm.js once for a valid GTM tag ID', () => {
     const service = TestBed.inject(AnalyticsService);
 
-    expect(service.init('G-TEST123456')).toBe(true);
+    expect(service.init('GTM-TEST1234')).toBe(true);
     expect(service.isEnabled).toBe(true);
-    expect(service.measurementId).toBe('G-TEST123456');
+    expect(service.measurementId).toBe('GTM-TEST1234');
     expect(typeof win.gtag).toBe('function');
     expect(Array.isArray(win.dataLayer)).toBe(true);
-    expect(win.dataLayer?.length).toBeGreaterThanOrEqual(2);
+    expect(win.dataLayer?.length).toBeGreaterThanOrEqual(1);
 
     const script = document.getElementById('ga4-gtag-script') as HTMLScriptElement | null;
     expect(script).not.toBeNull();
-    expect(script?.src).toContain('https://www.googletagmanager.com/gtag/js?id=G-TEST123456');
+    expect(script?.src).toContain('https://www.googletagmanager.com/gtm.js?id=GTM-TEST1234');
 
     // Chamar init() novamente não deve duplicar o script
     expect(service.init('G-OTHER99999')).toBe(true);
     expect(document.querySelectorAll('#ga4-gtag-script').length).toBe(1);
+  });
+
+  it('reuses preloaded Google tag script from index.html without duplicating it', () => {
+    const existingScript = document.createElement('script');
+    existingScript.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-NCRCD5VX';
+    document.head.appendChild(existingScript);
+    win.gtag = vi.fn();
+
+    const service = TestBed.inject(AnalyticsService);
+    expect(service.init('GTM-NCRCD5VX')).toBe(true);
+    expect(document.getElementById('ga4-gtag-script')).toBeNull();
+
+    existingScript.remove();
   });
 
   it('tracks typed events and page views through window.gtag', () => {

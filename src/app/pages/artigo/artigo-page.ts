@@ -56,6 +56,15 @@ export class ArticlePageComponent implements OnDestroy {
       this.title.setTitle(article ? `${article.title} — Felipe Lima` : 'Artigo não encontrado — Felipe Lima');
       this.meta.updateTag({ name: 'description', content: article?.summary ?? DEFAULT_DESCRIPTION });
 
+      if (article) {
+        this.analytics.track('article_view', {
+          article_id: article.id,
+          article_title: article.title,
+          article_topic: article.topic,
+          reading_time: article.readingTime,
+        });
+      }
+
       // Leva o foco para o título: quem usa leitor de tela "ouve" que mudou de página.
       setTimeout(() => this.heading()?.nativeElement.focus({ preventScroll: true }));
     });
